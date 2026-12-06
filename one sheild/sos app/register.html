@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Emergency App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #000000 0%, #1a0000 60%, #2b0000 100%);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 30px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      color: #ff4b4b;
+      font-size: 24px;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      color: #f5cfcf;
+      font-size: 14px;
+    }
+
+    .phone-container {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    select {
+      background: #1a1a1a;
+      border: none;
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: 90px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 14px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 8px #ff3333, inset 0 2px 5px rgba(255, 0, 0, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ff4b4b, #b30000);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(255, 0, 0, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6);
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: 1px solid rgba(255, 0, 0, 0.4);
+      color: #ffb3b3;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 0, 0, 0.1);
+      transform: scale(1.05);
+    }
+
+    p {
+      margin-top: 15px;
+      color: #ffcccc;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="back-btn" onclick="window.location.href='intro.html'">← Back</button>
+
+  <div class="container">
+    <h1>Register Your Account</h1>
+
+    <form id="registerForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="phone">Phone Number</label>
+      <div class="phone-container">
+        <select id="countryCode">
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+61">🇦🇺 +61</option>
+          <option value="+81">🇯🇵 +81</option>
+        </select>
+        <input type="tel" id="phone" placeholder="12345 67890" required>
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter email address" required>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p>Already registered? <a href="verify.html" style="color:#ff4b4b;text-decoration:none;">Verify number</a></p>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const countryCode = document.getElementById("countryCode").value;
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!phone) {
+    alert("⚠️ Please enter a valid phone number!");
+    return;
+  }
+
+  // Save number temporarily for verification
+  localStorage.setItem("userPhone", countryCode + " " + phone);
+
+  // Mark that registration started
+  localStorage.setItem("isRegistered", "true");
+
+  window.location.href = "verify.html";
+});
+
+  </script>
+</body>
+</html>

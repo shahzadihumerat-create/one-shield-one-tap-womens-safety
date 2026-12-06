@@ -1,0 +1,57 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--</body>-->
+<!--</html>-->
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}SOS Admin{% endblock %}
+
+{% block extrahead %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
+{% block branding %}
+
+<div style="text-align:center;">
+    <div style="
+        width:80px;
+        height:80px;
+        margin:auto;
+        background: linear-gradient(to bottom, #f87171, #b91c1c);
+        border-radius:12px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-weight:bold;
+        font-size:24px;
+    ">
+        SOS
+    </div>
+    <h1 style="color:#ff4d4d;">SOS Admin</h1>
+</div>
+{% endblock %}
+
+{% block content %}
+{{ block.super }}
+
+<p style="text-align:center; color:#fca5a5; margin-top:10px;">
+    Don't have an account? <a href="/account/register/" style="color:#f87171;">Register Now</a>
+</p>
+
+<script>
+    let label = document.querySelector("label[for='id_username']");
+    if (label) {
+        label.innerText = "Phone Number:";
+    }
+</script>
+
+{% endblock %}

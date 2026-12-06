@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emergency SOS — OneShield</title>
+<style>
+/* GLOBAL STYLES */
+* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}
+body {
+  background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);
+  color:#fff; display:flex; flex-direction:column; min-height:100vh; align-items:center;
+  padding:0 10px;
+  position:relative;
+}
+.main { display:flex; flex-direction:column; align-items:center; margin-top:15px; }
+
+/* SOS BUTTON */
+.sos-button {
+  width:260px; height:260px; border-radius:50%;
+  background: radial-gradient(circle,#ff0000,#800000);
+  color:white; font-size:52px; font-weight:700; border:none; cursor:pointer;
+  box-shadow:0 0 50px rgba(255,0,0,0.9);
+  animation:glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow:0 0 20px rgba(255,0,0,0.6);}
+  to { box-shadow:0 0 70px rgba(255,0,0,1);}
+}
+.sos-text { margin-top:12px; color:#ffb3b3; font-size:18px; text-align:center; }
+
+/* SIREN BUTTON */
+.siren-button {
+  margin-top:15px; padding:15px 35px; font-size:20px; font-weight:700;
+  border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer;
+  box-shadow:0 0 25px rgba(255,0,0,1); transition: transform 0.2s ease;
+}
+.siren-button:hover { transform:scale(1.05); }
+
+/* CALL BUTTONS */
+.call-buttons {
+  display:flex; justify-content:center; gap:15px; width:100%; padding:0 20px; margin-top:15px;
+}
+.call-btn {
+  flex:1; padding:12px; font-size:18px; font-weight:700; border:none; border-radius:10px;
+  background:#ff0000; color:white; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  gap:8px; box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+.call-btn img { width:26px; height:26px; }
+
+/* NAVBAR */
+.nav { margin-top:auto; width:100%; display:flex; justify-content:space-around; padding:12px 0;
+  background:#1a0000; border-top:2px solid rgba(255,255,255,0.2);
+}
+.nav button { background:none; border:none; color:white; font-size:14px; display:flex; flex-direction:column; align-items:center; cursor:pointer;}
+.nav img { width:28px; height:28px; filter:brightness(0) invert(1); margin-bottom:5px; }
+
+/* PROFILE MENU */
+.profile-container {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.95); padding:20px; overflow-y:auto; justify-content:center; align-items:center;
+  z-index:1000;
+}
+.profile-card {
+  background:#1a0000; border-radius:20px; padding:20px; width:90%; max-width:350px;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.profile-header {
+  display:flex; justify-content:flex-start; align-items:center; width:100%; margin-bottom:15px;
+}
+.profile-header img {
+  width:28px; height:28px; cursor:pointer;
+}
+.profile-header .logo {
+  flex:1; display:flex; justify-content:center;
+}
+.profile-header .logo img { width:60px; height:60px; }
+.profile-content { width:100%; display:flex; flex-direction:column; gap:10px; }
+.profile-content label { color:#ffb3b3; font-size:14px; }
+.profile-content input {
+  width:100%; padding:10px; border-radius:8px; border:none; background:#1a1a1a; color:white;
+}
+.profile-content button {
+  width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white;
+  font-weight:700; box-shadow:0 0 20px rgba(255,0,0,1); cursor:pointer;
+}
+
+/* HAMBURGER BUTTON */
+.hamburger-btn {
+  position:absolute; top:15px; left:15px;
+  font-size:28px;
+  cursor:pointer;
+  color:white;
+  z-index:1000;
+}
+</style>
+</head>
+
+<body>
+<!-- HAMBURGER -->
+<div class="hamburger-btn" id="profileMenuBtn">☰</div>
+
+<!-- MAIN SOS -->
+<div class="main" id="sosMain">
+  <button class="sos-button" id="sosBtn">SOS</button>
+  <div class="sos-text">Tap to trigger emergency alert</div>
+  <button class="siren-button" id="sirenBtn">🚨 Siren</button>
+
+  <!-- CALL BUTTONS -->
+  <div class="call-buttons">
+    <button class="call-btn" onclick="window.location.href='tel:100'">
+      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 100
+    </button>
+    <button class="call-btn" onclick="window.location.href='tel:112'">
+      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 112
+    </button>
+  </div>
+</div>
+
+<!-- PROFILE MENU -->
+<div class="profile-container" id="profileMenu">
+  <div class="profile-card">
+    <div class="profile-header">
+      <img id="closeProfile" src="https://cdn-icons-png.flaticon.com/512/545/545680.png" alt="Back">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="SOS Logo">
+      </div>
+    </div>
+    <div class="profile-content">
+      <label>Username</label><input id="username" value="">
+      <label>Mobile Number</label><input id="mobile" value="" readonly>
+      <label>Email</label><input id="email" value="">
+      <label>Address</label><input id="address" value="">
+      <label>State</label><input id="state" value="">
+      <label>District</label><input id="district" value="">
+      <button id="updateProfile">Update</button>
+      <button id="logoutBtn">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="nav">
+  <button onclick="window.location.href='sos_dashboard.html'"><img src="https://cdn-icons-png.flaticon.com/512/25/25694.png">Home</button>
+  <button onclick="window.location.href='location.html'"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">Location</button>
+  <button onclick="window.location.href='settings.html'"><img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">Settings</button>
+</div>
+
+<script>
+const profileBtn = document.getElementById("profileMenuBtn");
+const profileMenu = document.getElementById("profileMenu");
+const closeProfile = document.getElementById("closeProfile");
+
+profileBtn.addEventListener("click", ()=> profileMenu.style.display="flex");
+closeProfile.addEventListener("click", ()=> profileMenu.style.display="none");
+
+/* Load profile data */
+window.onload = ()=> {
+  document.getElementById("username").value = localStorage.getItem("username")||"";
+  document.getElementById("mobile").value = localStorage.getItem("mobile")||"";
+  document.getElementById("email").value = localStorage.getItem("email")||"";
+  document.getElementById("address").value = localStorage.getItem("address")||"";
+  document.getElementById("state").value = localStorage.getItem("state")||"";
+  document.getElementById("district").value = localStorage.getItem("district")||"";
+};
+
+/* Update profile */
+document.getElementById("updateProfile").addEventListener("click", ()=>{
+  localStorage.setItem("username", document.getElementById("username").value);
+  localStorage.setItem("mobile", document.getElementById("mobile").value);
+  localStorage.setItem("email", document.getElementById("email").value);
+  localStorage.setItem("address", document.getElementById("address").value);
+  localStorage.setItem("state", document.getElementById("state").value);
+  localStorage.setItem("district", document.getElementById("district").value);
+  alert("✅ Profile updated!");
+});
+
+/* Logout */
+document.getElementById("logoutBtn").addEventListener("click", ()=>{
+  localStorage.clear();
+  window.location.href="register.html";
+});
+
+/* SOS */
+const sosBtn = document.getElementById("sosBtn");
+sosBtn.addEventListener("click", async ()=>{
+  alert("🚨 SOS Activated!");
+  const sosMessage = localStorage.getItem("sosMessage") || "Emergency! Please help me!";
+  const contacts = JSON.parse(localStorage.getItem("emergencyContacts") || '[]');
+
+<!--  navigator.geolocation.getCurrentPosition((pos)=>{-->
+navigator.geolocation.getCurrentPosition(async (pos)=>{
+    const latitude = pos.coords.latitude;
+    const longitude = pos.coords.longitude;
+<!--    contacts.forEach(contact=>{-->
+<!--      window.open(`sms:${contact}?body=${encodeURIComponent(sosMessage + " My location: https://maps.google.com/?q=" + latitude + "," + longitude)}`);-->
+<!--    });-->
+const formData = new FormData();
+formData.append("latitude", latitude);
+formData.append("longitude", longitude);
+formData.append("user", "1");
+
+try {
+  const response = await fetch("/upload_sos/", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await response.json();
+
+  if(data.status === "success"){
+    alert("✅ SOS message sent successfully!");
+  } else {
+    alert("❌ Failed to send SOS");
+  }
+
+} catch (error) {
+  alert("❌ Error sending SOS");
+}
+  }, (err)=>{
+    alert("❌ Location permission denied!");
+  });
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+    const recorder = new MediaRecorder(stream);
+    const chunks = [];
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = () => {
+      const blob = new Blob(chunks,{type:"video/webm"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "SOS_recording.webm";
+      a.click();
+      stream.getTracks().forEach(t => t.stop());
+      alert("✅ Recording saved.");
+    };
+    recorder.start();
+    setTimeout(()=> recorder.stop(), 300000);
+  } catch(e) {
+    alert("❌ Allow microphone and camera for recording!");
+  }
+});
+
+/* Siren */
+const sirenBtn = document.getElementById("sirenBtn");
+let sirenAudio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+let sirenPlaying = false;
+sirenBtn.addEventListener("click", ()=>{
+  if(!sirenPlaying){
+    sirenAudio.loop = true;
+    sirenAudio.play();
+    sirenBtn.textContent="⏸ Pause Siren";
+    sirenPlaying = true;
+  } else {
+    sirenAudio.pause();
+    sirenBtn.textContent="🚨 Siren";
+    sirenPlaying = false;
+  }
+});
+</script>
+</body>
+</html>

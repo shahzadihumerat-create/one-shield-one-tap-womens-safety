@@ -1,0 +1,259 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #000000 0%, #1a0000 60%, #2b0000 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 26px;
+      color: #ff4b4b;
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-templates-columns: repeat(2, 140px);
+      gap: 25px;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .setting-item {
+      background: linear-gradient(180deg, #ff4b4b, #b30000);
+      border-radius: 20px;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 6px 15px rgba(255, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .setting-item:hover {
+      transform: scale(1.07);
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6);
+    }
+
+    .setting-item img {
+      width: 45px;
+      height: 45px;
+      filter: brightness(0) invert(1);
+      margin-bottom: 10px;
+    }
+
+    .setting-item span {
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      background: #1a0000;
+      border-top: 2px solid rgba(255, 255, 255, 0.2);
+      position: fixed;
+      bottom: 0;
+    }
+
+    .nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .nav button:hover {
+      transform: scale(1.1);
+    }
+
+    .nav img {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 5px;
+      filter: brightness(0) invert(1);
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ Settings</h1>
+
+  <div class="settings-grid">
+    <div class="setting-item" onclick="window.location.href='instructions.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Instructions">
+      <span>Instructions</span>
+    </div>
+
+    <div class="setting-item" onclick="window.location.href='addcontact.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" alt="Add Contact">
+      <span>Add Contact</span>
+    </div>
+
+    <div class="setting-item" onclick="window.location.href='viewcontacts.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828665.png" alt="View Contacts">
+      <span>View Contacts</span>
+    </div>
+
+    <div class="setting-item" onclick="window.location.href='deletecontact.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828843.png" alt="Delete Contact">
+      <span>Delete Contact</span>
+    </div>
+
+    <div class="setting-item" onclick="window.location.href='editsos.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="Edit SOS Message">
+      <span>Edit SOS Message</span>
+    </div>
+
+    <div class="setting-item" onclick="window.location.href='rateus.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/616/616489.png" alt="Rate Us">
+      <span>Rate Us</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button onclick="window.location.href='sos.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Home Icon" />
+      Home
+    </button>
+
+    <button onclick="window.location.href='location.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Location Icon" />
+      Location
+    </button>
+
+    <button onclick="window.location.href='settings.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png" alt="Settings Icon" />
+      Settings
+    </button>
+  </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif;}
+
+body {
+  background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);
+  color:#fff;
+  min-height:100vh;
+  padding: 20px;
+  text-align:center;
+}
+
+h1 {
+  color:#ff4b4b;
+  margin-top:20px;
+  text-shadow:0 0 20px red;
+}
+
+.settings-grid {
+  margin-top: 40px;
+  display:grid;
+  grid-template-columns: repeat(2, 150px);
+  justify-content:center;
+  gap:25px;
+}
+
+.setting-item {
+  background:linear-gradient(180deg,#ff4b4b,#b30000);
+  border-radius:20px;
+  height:150px;
+  width:150px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(255,0,0,0.5);
+  transition:0.3s;
+}
+
+.setting-item:hover { transform: scale(1.1); }
+
+.setting-item img {
+  width:55px;
+  height:55px;
+  margin-bottom:12px;
+  filter:brightness(0) invert(1);
+}
+
+.setting-item span { font-size:14px; font-weight:600; }
+</style>
+</head>
+<body>
+
+<h1>⚙️ Settings</h1>
+
+<div class="settings-grid">
+
+  <div class="setting-item" onclick="window.location.href='{% url 'instructions' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Instructions">
+    <span>Instructions</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'addcontact' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="AddContact">
+    <span>Add Contact</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'viewcontacts' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="ViewContacts">
+    <span>View Contacts</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'deletecontact' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/3096/3096673.png" alt="DeleteContact">
+    <span>Delete Contact</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'editsos' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="EditSOS">
+    <span>Edit SOS</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'rate us' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616489.png" alt="Rate Us">
+    <span>Rate Us</span>
+  </div>
+
+</div>
+
+</body>
+</html>

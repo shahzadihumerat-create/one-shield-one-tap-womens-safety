@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location & GeoFence</title>
+
+  <!-- Leaflet CSS -->
+<!--  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />-->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body { background-color: #0d0d0d; color: #fff; text-align: center; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+    h1 { margin-top: 20px; color: red; font-size: 26px; }
+    #status { margin-top: 10px; font-size: 16px; color: #ffcccc; }
+    #map { width: 90%; height: 400px; margin: 20px auto; border-radius: 15px; box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+    .buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+    button { background: red; color: white; border: none; padding: 12px 20px; font-size: 15px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    button:hover { background: black; color: red; box-shadow: 0 0 10px red; }
+    .back-btn { background: transparent; color: white; border: 2px solid red; }
+  </style>
+
+  <script>
+    // 🔴 Redirect unregistered users to intro
+    window.onload = function() {
+      const registrationComplete = localStorage.getItem("registrationComplete");
+      if (registrationComplete !== "true") {
+          window.location.href = "intro.html";
+      }
+    };
+  </script>
+</head>
+
+<body>
+  <h1>📍 Live Location & Safe Zone</h1>
+  <p id="status">Detecting your location...</p>
+  <div id="map"></div>
+
+  <div class="buttons">
+    <button id="setHome">Set Safe Zone</button>
+    <button class="back-btn" onclick="window.location.href='settings.html'">⬅ Back</button>
+  </div>
+
+  <!-- Leaflet JS -->
+<!--  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>-->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    let map, marker, safeCircle;
+    let safeZone = null;
+    const RADIUS = 1000; // 1 km
+
+    function getDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371e3;
+      const φ1 = lat1 * Math.PI / 180;
+      const φ2 = lat2 * Math.PI / 180;
+      const Δφ = (lat2 - lat1) * Math.PI / 180;
+      const Δλ = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(Δφ/2) ** 2 +
+                Math.cos(φ1) * Math.cos(φ2) *
+                Math.sin(Δλ/2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function initMap(lat, lng) {
+      map = L.map('map').setView([lat, lng], 15);
+
+<!--      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {-->
+<!--        maxZoom: 19,-->
+<!--      }).addTo(map);-->
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+}).addTo(map);
+
+      marker = L.marker([lat, lng]).addTo(map)
+        .bindPopup("You are here").openPopup();
+
+      // Restore saved safe zone after map is ready
+      const savedZone = localStorage.getItem("safeZone");
+      if (savedZone) {
+          safeZone = JSON.parse(savedZone);
+          safeCircle = L.circle([safeZone.lat, safeZone.lng], {
+              color: "red",
+              fillColor: "#f03",
+              fillOpacity: 0.3,
+              radius: RADIUS
+          }).addTo(map);
+      }
+    }
+
+    function trackLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getcurrentPosition(
+          pos => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+
+            if (!map) initMap(lat, lng);
+            marker.setLatLng([lat, lng]);
+            map.setView([lat, lng]);
+
+            document.getElementById("status").innerText =
+              `📍 Latitude: ${lat.toFixed(4)} | Longitude: ${lng.toFixed(4)}`;
+
+            if (safeZone) {
+              const distance = getDistance(lat, lng, safeZone.lat, safeZone.lng);
+              if (distance > RADIUS) {
+                alert("🚨 You are outside your 1 km safe zone!");
+              }
+            }
+          },
+          err => {
+            document.getElementById("status").innerText = "Unable to get location.";
+          },
+          { enableHighAccuracy: true }
+        );
+      } else {
+        alert("Geolocation not supported in this browser.");
+      }
+    }
+
+    // 🔴 Set Safe Zone and save in localStorage
+    document.getElementById("setHome").addEventListener("click", () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          safeZone = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          localStorage.setItem("safeZone", JSON.stringify(safeZone));
+
+          if (safeCircle) map.removeLayer(safeCircle);
+
+          safeCircle = L.circle([safeZone.lat, safeZone.lng], {
+            color: "red",
+            fillColor: "#f03",
+            fillOpacity: 0.3,
+            radius: RADIUS
+          }).addTo(map);
+
+          alert("✅ Safe Zone set successfully (2  km radius).");
+        });
+      }
+    });
+
+    trackLocation();
+  </script>
+</body>
+</html>

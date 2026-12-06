@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+window.onload = function() {
+    const registrationComplete = localStorage.getItem("registrationComplete");
+    if (registrationComplete === "true") {
+        // User already registered → go straight to SOS
+        window.location.href = "sos.html";
+    }
+};
+</script>
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emergency App — Intro</title>
+  <style>
+    /* ===== Global reset & font ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+    html,body { height: 100%; }
+
+    /* ===== Background ===== */
+    body {
+      background: linear-gradient(180deg, #0b0b0b 0%, #1a0b0b 60%, #2b0b0b 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* ===== Card wrapper ===== */
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6), 0 2px 0 rgba(255, 0, 0, 0.03) inset;
+      text-align: center;
+    }
+
+    /* ===== Brand / Title ===== */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .brand .logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, #ff4b4b 0%, #b30000 55%, #800000 100%);
+      box-shadow: 0 6px 18px rgba(179,0,0,0.35), 0 1px 0 rgba(255,255,255,0.03) inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      letter-spacing: 0.2px;
+    }
+
+    .tag {
+      margin-top: 6px;
+      color: #ffcfcf;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* ===== Main description ===== */
+    .desc {
+      margin-top: 18px;
+      color: #f2dede;
+      font-size: 14px;
+      line-height: 1.45;
+      opacity: 0.95;
+    }
+
+    /* ===== Buttons grid ===== */
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    /* glossy red button */
+    .btn {
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(180deg, #ff5252 0%, #cc0000 60%, #990000 100%);
+      box-shadow:
+        0 10px 20px rgba(204,0,0,0.28),
+        0 2px 0 rgba(255,255,255,0.04) inset,
+        0 -2px 12px rgba(0,0,0,0.45) inset;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:active { transform: translateY(2px) scale(.998); }
+
+    .btn.secondary {
+      background: linear-gradient(180deg, #222, #111);
+      color: #ffb3b3;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+    }
+
+    .small {
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* small row for two buttons */
+    .row {
+      display:flex;
+      gap:10px;
+      justify-content:center;
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 0, 0, 0.25);
+      color: #ffdddd;
+    }
+
+    /* footer small text */
+    .footer-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #f7dede;
+      opacity: 0.85;
+    }
+
+    /* responsive */
+    @media (min-width:520px){
+      .button-grid { grid-template-columns: 1fr 1fr; }
+      .button-grid .btn.full { grid-column: 1 / -1; } /* wide button stretches both columns */
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="brand">
+      <div class="logo">SOS</div>
+      <div>
+        <h1 id="title">Emergency — QuickAssist</h1>
+        <div class="tag">Fast alerts • Reliable location • Trusted contacts</div>
+      </div>
+    </div>
+
+    <p class="desc">
+      Welcome — this app helps you quickly alert emergency contacts and share your location. Use the buttons below to Register, verify location, or trigger SOS.
+    </p>
+
+    <div class="button-grid" role="group" aria-label="Primary actions">
+      <!-- Register (next step) -->
+      <button class="btn full" onclick="location.href='register.html'">Register / Sign Up</button>
+
+      <!-- Verify location (can go to verify page) -->
+      <button class="btn small" onclick="location.href='verify-location.html'">Verify Location</button>
+
+      <!-- SOS (go to sos page) -->
+      <button class="btn small" onclick="location.href='sos.html'">Open SOS</button>
+
+      <!-- Settings -->
+      <button class="btn secondary small" onclick="location.href='settings.html'">Settings</button>
+
+      <!-- Instructions -->
+      <button class="btn ghost small" onclick="location.href='instructions.html'">Instructions</button>
+
+      <!-- Quick link to contacts -->
+      <button class="btn ghost small" onclick="location.href='view_contacts.html'">View Contacts</button>
+    </div>
+
+    <div class="footer-note">
+      Tip: For best experience allow location permissions and add up to 5 trusted contacts.
+    </div>
+  </div>
+</body>
+</html>

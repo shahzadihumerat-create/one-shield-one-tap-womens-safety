@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Contacts</title>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle, #2b0000, #000000);
+  color: white;
+  margin: 0;
+  padding-bottom: 70px;
+  animation: bgPulse 5s infinite alternate;
+}
+
+@keyframes bgPulse {
+  0% { background: radial-gradient(circle, #2b0000, #000000); }
+  50% { background: radial-gradient(circle, #3a0000, #110000); }
+  100% { background: radial-gradient(circle, #2b0000, #000000); }
+}
+
+h2, h3 {
+  text-align: center;
+  color: red;
+  text-shadow: 0 0 8px red, 0 0 15px darkred;
+  font-weight: bold;
+}
+
+h2 { font-size: 2em; margin-top: 20px; }
+h3 { font-size: 1.4em; margin-top: 30px; }
+
+.contact-card {
+  background: rgba(255,0,0,0.05);
+  border: 2px solid red;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 8px red;
+  animation: cardGlow 3s infinite alternate;
+}
+
+@keyframes cardGlow {
+  0% { box-shadow: 0 0 8px red; }
+  50% { box-shadow: 0 0 16px red, 0 0 32px darkred; }
+  100% { box-shadow: 0 0 8px red; }
+}
+
+.contact-card:hover {
+  transform: scale(1.03);
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn { background: red; color: white; }
+.delete-btn:hover { box-shadow: 0 0 15px red; }
+
+.restore-btn { background: #5cb85c; color: white; }
+.restore-btn:hover { box-shadow: 0 0 15px #5cb85c; }
+
+.permanent-btn { background: #a94442; color: white; }
+.permanent-btn:hover { box-shadow: 0 0 15px #a94442; }
+
+.undo-toast {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: black;
+  color: red;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: none;
+  border: 2px solid red;
+  cursor: pointer;
+  animation: toastGlow 1.5s infinite alternate;
+}
+
+@keyframes toastGlow {
+  0% { box-shadow: 0 0 8px red; }
+  50% { box-shadow: 0 0 16px red, 0 0 24px darkred; }
+  100% { box-shadow: 0 0 8px red; }
+}
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  background: #000;
+  border-top: 2px solid red;
+  height: 50px;
+  align-items: center;
+}
+
+.bottom-menu button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.bottom-menu button.active,
+.bottom-menu button:hover {
+  color: red;
+  font-weight: bold;
+  text-shadow: 0 0 8px red, 0 0 15px darkred;
+}
+</style>
+
+</head>
+<body>
+
+<h2>🗑️ Delete Contacts</h2>
+
+<h3>Active Contacts</h3>
+<div class="contact-list">
+    {% if active_contacts %}
+        {% for c in active_contacts %}
+        <div class="contact-card">
+            <span>📞 {{ c.name }} — {{ c.number }}</span>
+
+            <form method="POST" action="{% url 'move_to_bin' c.id %}">
+                {% csrf_token %}
+                <button class="delete-btn">DELETE</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;color:#ffb3b3;">No contacts.</p>
+    {% endif %}
+</div>
+
+<h3>Recycle Bin</h3>
+<div class="contact-list">
+    {% if deleted_contacts %}
+        {% for c in deleted_contacts %}
+        <div class="contact-card">
+            <span>📞 {{ c.name }} — {{ c.number }}</span>
+
+            <form method="POST" action="{% url 'restore_contact' c.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button class="restore-btn">RESTORE</button>
+            </form>
+
+            <form method="POST" action="{% url 'permanent_delete' c.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button class="permanent-btn">PERMANENT</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;color:#ffb3b3;">Recycle bin is empty.</p>
+    {% endif %}
+</div>
+
+<div class="bottom-menu">
+  <button onclick="window.location.href='{% url 'sos_dashboard' %}'">Home</button>
+  <button onclick="window.location.href='{% url 'location' %}'">Location</button>
+  <button class="active" onclick="window.location.href='{% url 'settings' %}'">Settings</button>
+</div>
+
+</body>
+</html>

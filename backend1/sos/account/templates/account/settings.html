@@ -1,0 +1,442 @@
+<!--{% load static %}-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8" />-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0" />-->
+<!--  <title>Settings — OneShield</title>-->
+<!--  <style>-->
+<!--    /* GLOBAL STYLES */-->
+<!--    * {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}-->
+<!--    body {-->
+<!--      background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);-->
+<!--      color:#fff;-->
+<!--      min-height:100vh;-->
+<!--      display:flex;-->
+<!--      flex-direction:column;-->
+<!--      align-items:center;-->
+<!--      padding: 0 10px;-->
+<!--      position:relative;-->
+<!--    }-->
+
+<!--    h1 {-->
+<!--      margin-top: 40px;-->
+<!--      font-size: 26px;-->
+<!--      color: #ff4b4b;-->
+<!--      text-shadow: 0 0 18px rgba(255, 0, 0, 0.8);-->
+<!--    }-->
+
+<!--    .settings-grid {-->
+<!--      display: grid;-->
+<!--      grid-template-columns: repeat(2, 140px);-->
+<!--      gap: 25px;-->
+<!--      justify-content: center;-->
+<!--      margin-top: 50px;-->
+<!--    }-->
+
+<!--    .setting-item {-->
+<!--      background: linear-gradient(180deg, #ff4b4b, #b30000);-->
+<!--      border-radius: 20px;-->
+<!--      width: 140px;-->
+<!--      height: 140px;-->
+<!--      display: flex;-->
+<!--      flex-direction: column;-->
+<!--      justify-content: center;-->
+<!--      align-items: center;-->
+<!--      cursor: pointer;-->
+<!--      transition: 0.3s ease;-->
+<!--      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4),-->
+<!--                  inset 0 0 12px rgba(255, 255, 255, 0.1);-->
+<!--      text-align: center;-->
+<!--      position: relative;-->
+<!--      overflow: hidden;-->
+<!--    }-->
+
+<!--    .setting-item:hover {-->
+<!--      transform: scale(1.1) translateY(-5px);-->
+<!--      box-shadow: 0 12px 30px rgba(255, 0, 0, 0.8),-->
+<!--                  inset 0 0 20px rgba(255, 255, 255, 0.2);-->
+<!--    }-->
+
+<!--    .setting-item::after {-->
+<!--      content: "";-->
+<!--      position: absolute;-->
+<!--      width: 0;-->
+<!--      height: 0;-->
+<!--      background: rgba(255, 0, 0, 0.5);-->
+<!--      border-radius: 50%;-->
+<!--      transition: 0.4s ease;-->
+<!--    }-->
+
+<!--    .setting-item:hover::after {-->
+<!--      width: 200%;-->
+<!--      height: 200%;-->
+<!--      opacity: 0;-->
+<!--    }-->
+
+<!--    .setting-item img {-->
+<!--      width: 50px;-->
+<!--      height: 50px;-->
+<!--      filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));-->
+<!--      margin-bottom: 10px;-->
+<!--      transition: 0.4s ease;-->
+<!--    }-->
+
+<!--    .setting-item:hover img {-->
+<!--      transform: scale(1.15);-->
+<!--      filter: brightness(0) invert(1) drop-shadow(0 0 12px white);-->
+<!--    }-->
+
+<!--    .setting-item span {-->
+<!--      font-size: 14px;-->
+<!--      color: #ffffff;-->
+<!--      font-weight: 600;-->
+<!--    }-->
+
+<!--    /* NAVBAR */-->
+<!--    .nav {-->
+<!--      width: 100%;-->
+<!--      display: flex;-->
+<!--      justify-content: space-around;-->
+<!--      align-items: center;-->
+<!--      padding: 10px 0;-->
+<!--      background: #1a0000;-->
+<!--      border-top: 2px solid rgba(255, 255, 255, 0.2);-->
+<!--      position: fixed;-->
+<!--      bottom: 0;-->
+<!--      box-shadow: 0 -5px 15px rgba(255, 0, 0, 0.2);-->
+<!--    }-->
+
+<!--    .nav button {-->
+<!--      background: none;-->
+<!--      border: none;-->
+<!--      color: white;-->
+<!--      font-size: 14px;-->
+<!--      display: flex;-->
+<!--      flex-direction: column;-->
+<!--      align-items: center;-->
+<!--      cursor: pointer;-->
+<!--      transition: 0.3s;-->
+<!--    }-->
+
+<!--    .nav button:hover { transform: scale(1.15); }-->
+
+<!--    .nav img {-->
+<!--      width: 28px;-->
+<!--      height: 28px;-->
+<!--      margin-bottom: 5px;-->
+<!--      filter: brightness(0) invert(1) drop-shadow(0 0 10px red);-->
+<!--      transition: 0.3s;-->
+<!--    }-->
+
+<!--    .nav button:hover img {-->
+<!--      filter: brightness(0) invert(1) drop-shadow(0 0 16px red);-->
+<!--    }-->
+
+<!--    /* PROFILE MENU */-->
+<!--    .profile-container {-->
+<!--      display:none; position:fixed; top:0; left:0; width:100%; height:100%;-->
+<!--      background:rgba(0,0,0,0.95); padding:20px; overflow-y:auto; justify-content:center; align-items:center;-->
+<!--      z-index:1000;-->
+<!--    }-->
+<!--    .profile-card {-->
+<!--      background:#1a0000; border-radius:20px; padding:20px; width:90%; max-width:350px;-->
+<!--      display:flex; flex-direction:column; align-items:center; gap:10px;-->
+<!--    }-->
+<!--    .profile-header { display:flex; justify-content:flex-start; align-items:center; width:100%; margin-bottom:15px; }-->
+<!--    .profile-header img { width:28px; height:28px; cursor:pointer; }-->
+<!--    .profile-header .logo { flex:1; display:flex; justify-content:center; }-->
+<!--    .profile-header .logo img { width:60px; height:60px; }-->
+<!--    .profile-content { width:100%; display:flex; flex-direction:column; gap:10px; }-->
+<!--    .profile-content label { color:#ffb3b3; font-size:14px; }-->
+<!--    .profile-content input {-->
+<!--      width:100%; padding:10px; border-radius:8px; border:none; background:#1a1a1a; color:white;-->
+<!--    }-->
+<!--    .profile-content button {-->
+<!--      width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white;-->
+<!--      font-weight:700; box-shadow:0 0 20px rgba(255,0,0,1); cursor:pointer;-->
+<!--    }-->
+
+<!--    .hamburger-btn {-->
+<!--      position:absolute; top:15px; left:15px; font-size:28px; cursor:pointer; color:white; z-index:1000;-->
+<!--    }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--  &lt;!&ndash; HAMBURGER &ndash;&gt;-->
+<!--  <div class="hamburger-btn" id="profileMenuBtn">☰</div>-->
+
+<!--  <h1>⚙️ Settings</h1>-->
+
+<!--  <div class="settings-grid">-->
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'instructions' %}'">-->
+<!--      <img src="{% static 'icons/instructions.png' %}" alt="Instructions">-->
+<!--      <span>Instructions</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'add_contact' %}'">-->
+<!--      <img src="{% static 'icons/add_contact.png' %}" alt="Add Contact">-->
+<!--      <span>Add Contact</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'view_contacts' %}'">-->
+<!--      <img src="{% static 'icons/view_contacts.png' %}" alt="View Contacts">-->
+<!--      <span>View Contacts</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'deletecontact' %}'">-->
+<!--      <img src="{% static 'icons/deletecontact.png' %}" alt="DeleteContact">-->
+<!--      <span>Delete Contact</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'edit_sos' %}'">-->
+<!--      <img src="{% static 'icons/edit_sos.png' %}" alt="Edit SOS Message">-->
+<!--      <span>Edit SOS Message</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'rate_us' %}'">-->
+<!--      <img src="{% static 'icons/rate_us.png' %}" alt="Rate Us">-->
+<!--      <span>Rate Us</span>-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; PROFILE MENU &ndash;&gt;-->
+<!--  <div class="profile-container" id="profileMenu">-->
+<!--    <div class="profile-card">-->
+<!--      <div class="profile-header">-->
+<!--        <img id="closeProfile" src="{% static 'icons/back.png' %}" alt="Back">-->
+<!--        <div class="logo">-->
+<!--          <img src="{% static 'icons/logo.png' %}" alt="SOS Logo">-->
+<!--        </div>-->
+<!--      </div>-->
+<!--      <div class="profile-content">-->
+<!--        <label>Username</label><input id="username" value="{{ user.username }}">-->
+<!--        <label>Mobile Number</label><input id="mobile" value="{{ user.profile.mobile }}" readonly>-->
+<!--        <label>Email</label><input id="email" value="{{ user.email }}">-->
+<!--        <label>Address</label><input id="address" value="{{ user.profile.address }}">-->
+<!--        <label>State</label><input id="state" value="{{ user.profile.state }}">-->
+<!--        <label>District</label><input id="district" value="{{ user.profile.district }}">-->
+<!--        <button id="updateProfile">Update</button>-->
+<!--        <button id="logoutBtn">Log Out</button>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  &lt;!&ndash; NAVBAR &ndash;&gt;-->
+<!--  <div class="nav">-->
+<!--    <button onclick="window.location.href='{% url 'sos_dashboard' %}'">-->
+<!--      <img src="{% static 'icons/home.png' %}">Home-->
+<!--    </button>-->
+<!--    <button onclick="window.location.href='{% url 'location' %}'">-->
+<!--      <img src="{% static 'icons/location.png' %}">Location-->
+<!--    </button>-->
+<!--    <button onclick="window.location.href='{% url 'settings' %}'">-->
+<!--      <img src="{% static 'icons/settings.png' %}">Settings-->
+<!--    </button>-->
+<!--  </div>-->
+
+<!--  <script>-->
+<!--    const profileBtn = document.getElementById("profileMenuBtn");-->
+<!--    const profileMenu = document.getElementById("profileMenu");-->
+<!--    const closeProfile = document.getElementById("closeProfile");-->
+
+<!--    profileBtn.addEventListener("click", ()=> profileMenu.style.display="flex");-->
+<!--    closeProfile.addEventListener("click", ()=> profileMenu.style.display="none");-->
+
+<!--    document.getElementById("logoutBtn").addEventListener("click", ()=>{-->
+<!--      window.location.href="{% url 'logout' %}";-->
+<!--    });-->
+<!--  </script>-->
+<!--</body>-->
+<!--</html>-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--  <title>Settings</title>-->
+
+<!--  {% load static %}-->
+
+<!--  <style>-->
+<!--    * {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif;}-->
+<!--    body {-->
+<!--      background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);-->
+<!--      color:#fff;-->
+<!--      min-height:100vh;-->
+<!--      padding: 20px;-->
+<!--      text-align:center;-->
+<!--    }-->
+
+<!--    h1 { color:#ff4b4b; margin-top:20px; text-shadow:0 0 20px red; }-->
+
+<!--    .settings-grid {-->
+<!--      margin-top: 40px;-->
+<!--      display:grid;-->
+<!--      grid-template-columns: repeat(2, 150px);-->
+<!--      justify-content:center;-->
+<!--      gap:25px;-->
+<!--    }-->
+
+<!--    .setting-item {-->
+<!--      background:linear-gradient(180deg,#ff4b4b,#b30000);-->
+<!--      border-radius:20px;-->
+<!--      height:150px;-->
+<!--      width:150px;-->
+<!--      padding:20px;-->
+<!--      display:flex;-->
+<!--      flex-direction:column;-->
+<!--      justify-content:center;-->
+<!--      align-items:center;-->
+<!--      cursor:pointer;-->
+<!--      box-shadow:0 6px 20px rgba(255,0,0,0.5);-->
+<!--      transition:0.3s;-->
+<!--    }-->
+
+<!--    .setting-item:hover { transform: scale(1.1); }-->
+
+<!--    .setting-item img { width:55px; height:55px; margin-bottom:12px; filter:brightness(0) invert(1); }-->
+
+<!--    .setting-item span { font-size:14px; font-weight:600; }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--  <h1>⚙️ Settings</h1>-->
+
+<!--  <div class="settings-grid">-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'instructions' %}'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png">-->
+<!--      <span>Instructions</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'add_contact' %}'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png">-->
+<!--      <span>Add Contact</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'view_contacts' %}'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png">-->
+<!--      <span>View Contacts</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'deletecontact' %}'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/3096/3096673.png">-->
+<!--      <span>Delete Contact</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'edit_sos' %}'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">-->
+<!--      <span>Edit SOS</span>-->
+<!--    </div>-->
+
+<!--    <div class="setting-item" onclick="window.location.href='{% url 'rate_us' %}'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/616/616489.png">-->
+<!--      <span>Rate Us</span>-->
+<!--    </div>-->
+
+<!--  </div>-->
+
+<!--</body>-->
+<!--</html>-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings</title>
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif;}
+
+body {
+  background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);
+  color:#fff;
+  min-height:100vh;
+  padding: 20px;
+  text-align:center;
+}
+
+h1 {
+  color:#ff4b4b;
+  margin-top:20px;
+  text-shadow:0 0 20px red;
+}
+
+.settings-grid {
+  margin-top: 40px;
+  display:grid;
+  grid-template-columns: repeat(2, 150px);
+  justify-content:center;
+  gap:25px;
+}
+
+.setting-item {
+  background:linear-gradient(180deg,#ff4b4b,#b30000);
+  border-radius:20px;
+  height:150px;
+  width:150px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(255,0,0,0.5);
+  transition:0.3s;
+}
+
+.setting-item:hover { transform: scale(1.1); }
+
+.setting-item img {
+  width:55px;
+  height:55px;
+  margin-bottom:12px;
+  filter:brightness(0) invert(1);
+}
+
+.setting-item span { font-size:14px; font-weight:600; }
+</style>
+</head>
+<body>
+
+<h1>⚙️ Settings</h1>
+
+<div class="settings-grid">
+
+  <div class="setting-item" onclick="window.location.href='{% url 'instructions' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png" alt="Instructions">
+    <span>Instructions</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'add_contact' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Add Contact">
+    <span>Add Contact</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'view_contacts' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="View Contacts">
+    <span>View Contacts</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'deletecontact' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/3096/3096673.png" alt="Delete Contact">
+    <span>Delete Contact</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'edit_sos' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="Edit SOS">
+    <span>Edit SOS</span>
+  </div>
+
+  <div class="setting-item" onclick="window.location.href='{% url 'rate_us' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616489.png" alt="Rate Us">
+    <span>Rate Us</span>
+  </div>
+
+</div>
+
+</body>
+</html>

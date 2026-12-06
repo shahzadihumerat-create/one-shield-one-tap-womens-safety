@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Contacts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #000000 0%, #1a0000 60%, #2b0000 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff4b4b;
+      font-size: 28px;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
+    }
+
+    .contact-list {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(20, 0, 0, 0.7);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+      border: 1px solid rgba(255, 0, 0, 0.2);
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: scale(1.03);
+      background: rgba(255, 0, 0, 0.1);
+    }
+
+    .contact-name {
+      font-weight: 600;
+      color: #ffb3b3;
+    }
+
+    .contact-number {
+      color: #ffe6e6;
+      font-size: 14px;
+    }
+
+    .delete-btn {
+      background: linear-gradient(180deg, #ff4b4b, #b30000);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+      transition: all 0.3s;
+    }
+
+    .delete-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(255, 0, 0, 0.6);
+    }
+
+    .back-btn {
+      margin-top: 25px;
+      background: none;
+      border: 1px solid rgba(255, 0, 0, 0.4);
+      color: #ffb3b3;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 0, 0, 0.1);
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+  <h1>👁 View Saved Contacts</h1>
+  <div class="contact-list" id="contactList"></div>
+  <button class="back-btn" onclick="window.location.href='settings.html'">← Back to Settings</button>
+
+  <script>
+    function loadContacts() {
+      let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+      const listDiv = document.getElementById("contactList");
+      listDiv.innerHTML = "";
+
+      if (contacts.length === 0) {
+        listDiv.innerHTML = "<p style='text-align:center; color:#ffb3b3;'>No contacts saved yet.</p>";
+        return;
+      }
+
+      contacts.forEach((contact, index) => {
+        const item = document.createElement("div");
+        item.classList.add("contact-item");
+        item.innerHTML = `
+          <div>
+            <div class="contact-name">${contact.name}</div>
+            <div class="contact-number">${contact.number}</div>
+          </div>
+          <button class="delete-btn" onclick="deleteContact(${index})">Delete</button>
+        `;
+        listDiv.appendChild(item);
+      });
+    }
+
+    function deleteContact(index) {
+      let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+      const deleted = contacts[index].name;
+      contacts.splice(index, 1);
+      localStorage.setItem("contacts", JSON.stringify(contacts));
+      alert(`🗑 Contact ${deleted} deleted successfully.`);
+      loadContacts();
+    }
+
+    window.onload = loadContacts;
+  </script>
+</body>
+</html>

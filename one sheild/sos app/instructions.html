@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instructions</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #000000 0%, #1a0000 60%, #2b0000 100%);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff4b4b;
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+    }
+
+    .slide {
+      display: none;
+      max-width: 600px;
+      line-height: 1.7;
+      font-size: 16px;
+      background: rgba(20, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.3);
+      border: 1px solid rgba(255, 0, 0, 0.2);
+    }
+
+    .slide.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    button {
+      background: linear-gradient(180deg, #ff4b4b, #b30000);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 20px;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(255, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6);
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      background: none;
+      border: 1px solid rgba(255, 0, 0, 0.4);
+      color: #ffb3b3;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 0, 0, 0.1);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📜 Instructions</h1>
+
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide1">
+    <p>🚨 Welcome to the <b>Emergency SOS App</b>! This app helps you respond quickly in emergencies.</p>
+    <br>
+    <p>✅ <b>SOS Button:</b> Tap the red SOS button to trigger alerts instantly.</p>
+    <p>✅ Choose from options like Accident, Fire, Unsafe, or Help — each sends an emergency alert.</p>
+    <p>✅ The alert system ensures your chosen contacts are notified during danger.</p>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide2">
+    <p>📱 <b>Contacts Section:</b> You can add up to <b>5 trusted contacts</b> for emergencies.</p>
+    <p>✏️ <b>Edit SOS Message:</b> Customize your emergency message before sending.</p>
+    <p>📍 <b>Location:</b> The app can share your live location with emergency contacts.</p>
+    <p>⭐ <b>Rate Us:</b> Share your feedback to help us improve this safety tool.</p>
+    <br>
+    <p>🛡️ Always keep your emergency contacts updated and stay safe!</p>
+  </div>
+
+  <div class="buttons">
+    <button id="prevBtn" onclick="prevSlide()">⬅️ Back</button>
+    <button id="nextBtn" onclick="nextSlide()">Next ➡️</button>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='settings.html'">← Back to Settings</button>
+
+  <script>
+    let currentSlide = 1;
+
+    function showSlide(n) {
+      document.querySelectorAll(".slide").forEach((slide, index) => {
+        slide.classList.toggle("active", index + 1 === n);
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < 2) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location & GeoFence</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+    body { background-color: #0d0d0d; color: #fff; text-align: center; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+    h1 { margin-top: 20px; color: red; font-size: 26px; }
+    #status { margin-top: 10px; font-size: 16px; color: #ffcccc; }
+    #map { width: 90%; height: 400px; margin: 20px auto; border-radius: 15px; box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+    .buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+    button { background: red; color: white; border: none; padding: 12px 20px; font-size: 15px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+    button:hover { background: black; color: red; box-shadow: 0 0 10px red; }
+    .back-btn { background: transparent; color: white; border: 2px solid red; }
+  </style>
+
+  <script>
+    // Redirect if registration is missed
+    window.onload = function() {
+      const registrationComplete = localStorage.getItem("registrationComplete");
+      if (registrationComplete !== "true") {
+          alert("location");
+      }
+    };
+  </script>
+</head>
+
+<body>
+  <h1>📍 Live Location & Safe Zone</h1>
+  <p id="status">Detecting your location...</p>
+  <div id="map"></div>
+
+  <div class="buttons">
+    <button id="setHome">Set Safe Zone</button>
+    <button class="back-btn" onclick="window.location.href='/account/dashboard/'">⬅ Back</button>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- FULL SAFETY + GEOFENCE SCRIPT -->
+  <script>
+    let map, marker, safeCircle;
+    let safeZone = null;
+
+    function initMap(lat, lng) {
+        map = L.map('map').setView([lat, lng], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+        }).addTo(map);
+
+        marker = L.marker([lat, lng]).addTo(map)
+          .bindPopup("You are here").openPopup();
+
+        loadSavedLocations();
+        startTrackingSafeZone();
+    }
+
+    // Load Saved Safe Zone From Django
+    function loadSavedLocations() {
+        fetch("/account/get-locations/")
+            .then(res => res.json())
+            .then(data => {
+            console.log(data,"data form method");
+                if (data.locations.length > 0) {
+                    const loc = data.locations[0];
+                    safeZone = loc;
+
+                    addMarker(loc.location_name, loc.lat, loc.lng);
+
+                    safeCircle = L.circle([loc.lat, loc.lng], {
+                        radius: 1000,
+                        color: "red",
+                        fillColor: "#f03",
+                        fillOpacity: 0.2
+                    }).addTo(map);
+                }
+            });
+    }
+
+    function addMarker(name, lat, lng) {
+        L.marker([lat, lng]).addTo(map)
+          .bindPopup(`<b>${name}</b><br>${lat.toFixed(4)}, ${lng.toFixed(4)}`);
+    }
+
+    // CSRF Token
+    function getCSRFToken() {
+        let cookieValue = null;
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+            if (cookie.startsWith('csrftoken=')) {
+                cookieValue = cookie.substring('csrftoken='.length);
+                break;
+            }
+        }
+        return cookieValue;
+    }
+
+    // SAVE NEW SAFE ZONE
+    document.getElementById("setHome").addEventListener("click", function() {
+        let name = prompt("Enter Safe Zone Name:");
+        if (!name) return;
+
+        navigator.geolocation.getCurrentPosition((pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+
+            fetch("/account/save-location/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCSRFToken(),
+                },
+                body: JSON.stringify({
+                    location_name: name,
+                    lat: lat,
+                    lng: lng
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert("Safe Zone Saved!");
+
+                safeZone = { location_name: name, lat: lat, lng: lng };
+
+                addMarker(name, lat, lng);
+
+                if (safeCircle) safeCircle.remove();
+                safeCircle = L.circle([lat, lng], {
+                    radius: 1000,
+                    color: "red",
+                    fillColor: "#f03",
+                    fillOpacity: 0.2
+                }).addTo(map);
+            });
+        });
+    });
+
+    // LIVE TRACKING: Alert if outside 1 km radius
+    function startTrackingSafeZone() {
+        setInterval(() => {
+            if (!safeZone) return;
+
+            navigator.geolocation.getCurrentPosition((pos) => {
+                const userLat = pos.coords.latitude;
+                const userLng = pos.coords.longitude;
+
+                const dist = getDistance(
+                    userLat, userLng,
+                    safeZone.lat, safeZone.lng
+                );
+                console.log(dist,"dist ------");
+                if (dist > 1) {
+                    alert("⚠️ You are out of the Safe Zone!");
+                }
+            });
+        }, 50000);
+    }
+
+    // Haversine Formula
+    function getDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+
+        const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                  Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) *
+                  Math.sin(dLon/2) * Math.sin(dLon/2);
+
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+        return R * c;
+    }
+
+    navigator.geolocation.getCurrentPosition((pos) => {
+        initMap(pos.coords.latitude, pos.coords.longitude);
+    });
+  </script>
+</body>
+</html>

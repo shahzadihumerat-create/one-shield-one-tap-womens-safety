@@ -1,0 +1,894 @@
+<!--&lt;!&ndash;{% load static %}&ndash;&gt;-->
+<!--&lt;!&ndash;<!DOCTYPE html>&ndash;&gt;-->
+<!--&lt;!&ndash;<html lang="en">&ndash;&gt;-->
+<!--&lt;!&ndash;<head>&ndash;&gt;-->
+<!--&lt;!&ndash;<meta charset="UTF-8" />&ndash;&gt;-->
+<!--&lt;!&ndash;<meta name="viewport" content="width=device-width, initial-scale=1.0" />&ndash;&gt;-->
+<!--&lt;!&ndash;<title>SOS Dashboard — OneShield</title>&ndash;&gt;-->
+<!--&lt;!&ndash;<link rel="stylesheet" href="{% static 'css/style.css' %}">&ndash;&gt;-->
+<!--&lt;!&ndash;<style>&ndash;&gt;-->
+<!--&lt;!&ndash;* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}&ndash;&gt;-->
+<!--&lt;!&ndash;body { background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%); color:#fff; display:flex; flex-direction:column; min-height:100vh; align-items:center;}&ndash;&gt;-->
+<!--&lt;!&ndash;.main { display:flex; flex-direction:column; align-items:center; margin-top:15px; }&ndash;&gt;-->
+<!--&lt;!&ndash;/* SOS BUTTON */&ndash;&gt;-->
+<!--&lt;!&ndash;.sos-button { width:260px; height:260px; border-radius:50%; background: radial-gradient(circle,#ff0000,#800000); color:white; font-size:52px; font-weight:700; border:none; cursor:pointer; box-shadow:0 0 50px rgba(255,0,0,0.9); animation:glow 1.5s infinite alternate;}&ndash;&gt;-->
+<!--&lt;!&ndash;@keyframes glow { from { box-shadow:0 0 20px rgba(255,0,0,0.6);} to { box-shadow:0 0 70px rgba(255,0,0,1);} }&ndash;&gt;-->
+<!--&lt;!&ndash;.sos-text { margin-top:12px; color:#ffb3b3; font-size:18px; }&ndash;&gt;-->
+<!--&lt;!&ndash;/* SIREN BUTTON */&ndash;&gt;-->
+<!--&lt;!&ndash;.siren-button { margin-top:15px; padding:15px 35px; font-size:20px; font-weight:700; border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer; box-shadow:0 0 25px rgba(255,0,0,1); transition: transform 0.2s ease;}&ndash;&gt;-->
+<!--&lt;!&ndash;.siren-button:hover { transform:scale(1.05); }&ndash;&gt;-->
+<!--&lt;!&ndash;/* CALL 112 BUTTON */&ndash;&gt;-->
+<!--&lt;!&ndash;.call-112-btn { margin-top:15px; padding:12px 28px; font-size:18px; font-weight:700; border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer; box-shadow:0 0 25px rgba(255,0,0,0.8); transition:0.2s; }&ndash;&gt;-->
+<!--&lt;!&ndash;.call-112-btn:hover { transform:scale(1.05); }&ndash;&gt;-->
+<!--&lt;!&ndash;/* EMERGENCY NUMBERS */&ndash;&gt;-->
+<!--&lt;!&ndash;.emergency-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:20px; width:90%; max-width:720px; }&ndash;&gt;-->
+<!--&lt;!&ndash;.emergency-grid button { padding:12px; border:none; border-radius:10px; background:red; color:white; font-weight:700; font-size:16px; box-shadow:0 0 20px rgba(255,0,0,0.9); cursor:pointer; display:flex; align-items:center; justify-content:center; }&ndash;&gt;-->
+<!--&lt;!&ndash;.emergency-grid button img { width:18px; height:18px; margin-right:6px; filter: invert(100%); }&ndash;&gt;-->
+<!--&lt;!&ndash;/* NAVBAR */&ndash;&gt;-->
+<!--&lt;!&ndash;.nav { margin-top:auto; width:100%; display:flex; justify-content:space-around; padding:12px 0; background:#1a0000; border-top:2px solid rgba(255,255,255,0.2);}&ndash;&gt;-->
+<!--&lt;!&ndash;.nav button { background:none; border:none; color:white; font-size:14px; display:flex; flex-direction:column; align-items:center; cursor:pointer;}&ndash;&gt;-->
+<!--&lt;!&ndash;.nav img { width:28px; height:28px; filter:brightness(0) invert(1); margin-bottom:5px; }&ndash;&gt;-->
+<!--&lt;!&ndash;/* PERSONAL DETAILS MENU */&ndash;&gt;-->
+<!--&lt;!&ndash;.profile-container { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); padding:20px; overflow-y:auto; }&ndash;&gt;-->
+<!--&lt;!&ndash;.profile-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }&ndash;&gt;-->
+<!--&lt;!&ndash;.profile-header h2 { color:#ff4b4b; font-size:24px; }&ndash;&gt;-->
+<!--&lt;!&ndash;.profile-container label { margin-top:10px; color:#ffb3b3; font-size:14px; display:block; }&ndash;&gt;-->
+<!--&lt;!&ndash;.profile-container input { width:100%; margin-top:4px; padding:10px; border-radius:8px; border:none; background:#1a1a1a; color:white; }&ndash;&gt;-->
+<!--&lt;!&ndash;.profile-container button { margin-top:15px; width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white; font-weight:700; box-shadow:0 0 20px rgba(255,0,0,1); cursor:pointer; }&ndash;&gt;-->
+<!--&lt;!&ndash;.kebab-btn { position:absolute; top:15px; left:15px; width:30px; height:30px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; }&ndash;&gt;-->
+<!--&lt;!&ndash;.kebab-btn span { display:block; height:4px; width:100%; background:white; border-radius:2px; }&ndash;&gt;-->
+<!--&lt;!&ndash;/* SMALL TEXT */&ndash;&gt;-->
+<!--&lt;!&ndash;.sos-text, .emergency-grid button { text-align:center; }&ndash;&gt;-->
+<!--&lt;!&ndash;</style>&ndash;&gt;-->
+<!--&lt;!&ndash;</head>&ndash;&gt;-->
+<!--&lt;!&ndash;<body>&ndash;&gt;-->
+
+<!--&lt;!&ndash;&lt;!&ndash; SOS PAGE &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;<div class="main" id="sosMain">&ndash;&gt;-->
+<!--&lt;!&ndash;  <div class="kebab-btn" id="profileMenuBtn">&ndash;&gt;-->
+<!--&lt;!&ndash;    <span></span><span></span><span></span>&ndash;&gt;-->
+<!--&lt;!&ndash;  </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;  <button class="sos-button" id="sosBtn">SOS</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  <div class="sos-text">Tap to trigger emergency alert</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;  <button class="siren-button" id="sirenBtn">🚨 Siren</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  <button class="call-112-btn" onclick="window.location.href='tel:112'">📞 Call 112</button>&ndash;&gt;-->
+
+<!--&lt;!&ndash;  <div class="emergency-grid">&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:100'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">100</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:104'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">104</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:108'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">108</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:1091'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">1091</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:1098'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">1098</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:1930'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">1930</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:102'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">102</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:1033'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">1033</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:139'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">139</button>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button onclick="window.location.href='tel:101'"><img src="https://cdn-icons-png.flaticon.com/512/724/724664.png">101</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  </div>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;&lt;!&ndash; PERSONAL DETAILS MENU &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;<div class="profile-container" id="profileMenu">&ndash;&gt;-->
+<!--&lt;!&ndash;  <div class="profile-header">&ndash;&gt;-->
+<!--&lt;!&ndash;    <h2>Personal Details</h2>&ndash;&gt;-->
+<!--&lt;!&ndash;    <button id="closeProfile">✖</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  </div>&ndash;&gt;-->
+<!--&lt;!&ndash;  <label>Name</label><input id="name">&ndash;&gt;-->
+<!--&lt;!&ndash;  <label>Email</label><input id="email">&ndash;&gt;-->
+<!--&lt;!&ndash;  <label>Address</label><input id="address">&ndash;&gt;-->
+<!--&lt;!&ndash;  <label>Blood Group</label><input id="bloodGroup">&ndash;&gt;-->
+<!--&lt;!&ndash;  <label>State</label><input id="state">&ndash;&gt;-->
+<!--&lt;!&ndash;  <label>District</label><input id="district">&ndash;&gt;-->
+<!--&lt;!&ndash;  <button id="updateProfile">Update</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  <button id="logoutBtn">Log Out</button>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;&lt;!&ndash; NAVBAR &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;<div class="nav">&ndash;&gt;-->
+<!--&lt;!&ndash;  <button onclick="window.location.href='sos.html'"><img src="https://cdn-icons-png.flaticon.com/512/25/25694.png">Home</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  <button onclick="window.location.href='location.html'"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">Location</button>&ndash;&gt;-->
+<!--&lt;!&ndash;  <button onclick="window.location.href='settings.html'"><img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">Settings</button>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;<script>&ndash;&gt;-->
+<!--&lt;!&ndash;/* Profile Menu Toggle */&ndash;&gt;-->
+<!--&lt;!&ndash;const profileBtn = document.getElementById("profileMenuBtn");&ndash;&gt;-->
+<!--&lt;!&ndash;const profileMenu = document.getElementById("profileMenu");&ndash;&gt;-->
+<!--&lt;!&ndash;const closeProfile = document.getElementById("closeProfile");&ndash;&gt;-->
+<!--&lt;!&ndash;profileBtn.addEventListener("click", ()=> profileMenu.style.display="block");&ndash;&gt;-->
+<!--&lt;!&ndash;closeProfile.addEventListener("click", ()=> profileMenu.style.display="none");&ndash;&gt;-->
+
+<!--&lt;!&ndash;/* Load profile data */&ndash;&gt;-->
+<!--&lt;!&ndash;window.onload = ()=>{&ndash;&gt;-->
+<!--&lt;!&ndash;  document.getElementById("name").value=localStorage.getItem("name")||"";&ndash;&gt;-->
+<!--&lt;!&ndash;  document.getElementById("email").value=localStorage.getItem("email")||"";&ndash;&gt;-->
+<!--&lt;!&ndash;  document.getElementById("address").value=localStorage.getItem("address")||"";&ndash;&gt;-->
+<!--&lt;!&ndash;  document.getElementById("bloodGroup").value=localStorage.getItem("bloodGroup")||"";&ndash;&gt;-->
+<!--&lt;!&ndash;  document.getElementById("state").value=localStorage.getItem("state")||"";&ndash;&gt;-->
+<!--&lt;!&ndash;  document.getElementById("district").value=localStorage.getItem("district")||"";&ndash;&gt;-->
+<!--&lt;!&ndash;};&ndash;&gt;-->
+
+<!--&lt;!&ndash;/* Update Profile */&ndash;&gt;-->
+<!--&lt;!&ndash;document.getElementById("updateProfile").addEventListener("click", ()=>{&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.setItem("name", document.getElementById("name").value);&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.setItem("email", document.getElementById("email").value);&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.setItem("address", document.getElementById("address").value);&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.setItem("bloodGroup", document.getElementById("bloodGroup").value);&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.setItem("state", document.getElementById("state").value);&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.setItem("district", document.getElementById("district").value);&ndash;&gt;-->
+<!--&lt;!&ndash;  alert("✅ Profile updated!");&ndash;&gt;-->
+<!--&lt;!&ndash;});&ndash;&gt;-->
+
+<!--&lt;!&ndash;/* Logout */&ndash;&gt;-->
+<!--&lt;!&ndash;document.getElementById("logoutBtn").addEventListener("click", ()=>{&ndash;&gt;-->
+<!--&lt;!&ndash;  localStorage.clear();&ndash;&gt;-->
+<!--&lt;!&ndash;  window.location.href="{% url 'login' %}";&ndash;&gt;-->
+<!--&lt;!&ndash;});&ndash;&gt;-->
+
+<!--&lt;!&ndash;/* SOS Button */&ndash;&gt;-->
+<!--&lt;!&ndash;const sosBtn = document.getElementById("sosBtn");&ndash;&gt;-->
+<!--&lt;!&ndash;sosBtn.addEventListener("click", async () => {&ndash;&gt;-->
+<!--&lt;!&ndash;  alert("🚨 SOS Activated!");&ndash;&gt;-->
+<!--&lt;!&ndash;  const sosMessage = localStorage.getItem("sosMessage") || "Emergency! Please help me!";&ndash;&gt;-->
+<!--&lt;!&ndash;  const contacts = JSON.parse(localStorage.getItem("emergencyContacts") || '[]');&ndash;&gt;-->
+
+<!--&lt;!&ndash;  try {&ndash;&gt;-->
+<!--&lt;!&ndash;    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });&ndash;&gt;-->
+<!--&lt;!&ndash;    navigator.geolocation.getCurrentPosition((pos) => {&ndash;&gt;-->
+<!--&lt;!&ndash;      const latitude = pos.coords.latitude;&ndash;&gt;-->
+<!--&lt;!&ndash;      const longitude = pos.coords.longitude;&ndash;&gt;-->
+<!--&lt;!&ndash;      contacts.forEach(contact => {&ndash;&gt;-->
+<!--&lt;!&ndash;        window.open(`sms:${contact}?body=${encodeURIComponent(sosMessage + " My location: https://maps.google.com/?q=" + latitude + "," + longitude)}`);&ndash;&gt;-->
+<!--&lt;!&ndash;      });&ndash;&gt;-->
+<!--&lt;!&ndash;    }, (err) => {&ndash;&gt;-->
+<!--&lt;!&ndash;      alert("❌ Location permission denied!");&ndash;&gt;-->
+<!--&lt;!&ndash;    });&ndash;&gt;-->
+
+<!--&lt;!&ndash;    const recorder = new MediaRecorder(stream);&ndash;&gt;-->
+<!--&lt;!&ndash;    const chunks = [];&ndash;&gt;-->
+<!--&lt;!&ndash;    recorder.ondataavailable = e => chunks.push(e.data);&ndash;&gt;-->
+<!--&lt;!&ndash;    recorder.onstop = () => {&ndash;&gt;-->
+<!--&lt;!&ndash;      const blob = new Blob(chunks,{type:"video/webm"});&ndash;&gt;-->
+<!--&lt;!&ndash;      const a = document.createElement("a");&ndash;&gt;-->
+<!--&lt;!&ndash;      a.href = URL.createObjectURL(blob);&ndash;&gt;-->
+<!--&lt;!&ndash;      a.download = "SOS_recording.webm";&ndash;&gt;-->
+<!--&lt;!&ndash;      a.click();&ndash;&gt;-->
+<!--&lt;!&ndash;      stream.getTracks().forEach(t => t.stop());&ndash;&gt;-->
+<!--&lt;!&ndash;      alert("✅ Recording saved.");&ndash;&gt;-->
+<!--&lt;!&ndash;    };&ndash;&gt;-->
+<!--&lt;!&ndash;    recorder.start();&ndash;&gt;-->
+<!--&lt;!&ndash;    setTimeout(() => recorder.stop(), 300000);&ndash;&gt;-->
+
+<!--&lt;!&ndash;  } catch (e) {&ndash;&gt;-->
+<!--&lt;!&ndash;    alert("❌ Please allow microphone, camera, and location permissions!");&ndash;&gt;-->
+<!--&lt;!&ndash;  }&ndash;&gt;-->
+<!--&lt;!&ndash;});&ndash;&gt;-->
+
+<!--&lt;!&ndash;/* Siren Button */&ndash;&gt;-->
+<!--&lt;!&ndash;const sirenBtn = document.getElementById("sirenBtn");&ndash;&gt;-->
+<!--&lt;!&ndash;let sirenAudio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");&ndash;&gt;-->
+<!--&lt;!&ndash;let sirenPlaying = false;&ndash;&gt;-->
+<!--&lt;!&ndash;sirenBtn.addEventListener("click", ()=>{&ndash;&gt;-->
+<!--&lt;!&ndash;  if(!sirenPlaying){&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenAudio.loop = true;&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenAudio.play();&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenBtn.textContent="⏸ Pause Siren";&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenPlaying = true;&ndash;&gt;-->
+<!--&lt;!&ndash;  } else {&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenAudio.pause();&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenBtn.textContent="🚨 Siren";&ndash;&gt;-->
+<!--&lt;!&ndash;    sirenPlaying = false;&ndash;&gt;-->
+<!--&lt;!&ndash;  }&ndash;&gt;-->
+<!--&lt;!&ndash;});&ndash;&gt;-->
+<!--&lt;!&ndash;</script>&ndash;&gt;-->
+<!--&lt;!&ndash;</body>&ndash;&gt;-->
+<!--&lt;!&ndash;</html>&ndash;&gt;-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--<meta charset="UTF-8" />-->
+<!--<meta name="viewport" content="width=device-width, initial-scale=1.0" />-->
+<!--<title>Emergency SOS — OneShield</title>-->
+<!--<style>-->
+<!--/* GLOBAL STYLES */-->
+<!--* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}-->
+<!--body {-->
+<!--  background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);-->
+<!--  color:#fff; display:flex; flex-direction:column; min-height:100vh; align-items:center;-->
+<!--  padding:0 10px;-->
+<!--}-->
+<!--.main { display:flex; flex-direction:column; align-items:center; margin-top:15px; }-->
+
+<!--/* SOS BUTTON */-->
+<!--.sos-button {-->
+<!--  width:260px; height:260px; border-radius:50%;-->
+<!--  background: radial-gradient(circle,#ff0000,#800000);-->
+<!--  color:white; font-size:52px; font-weight:700; border:none; cursor:pointer;-->
+<!--  box-shadow:0 0 50px rgba(255,0,0,0.9);-->
+<!--  animation:glow 1.5s infinite alternate;-->
+<!--}-->
+<!--@keyframes glow {-->
+<!--  from { box-shadow:0 0 20px rgba(255,0,0,0.6);}-->
+<!--  to { box-shadow:0 0 70px rgba(255,0,0,1);}-->
+<!--}-->
+<!--.sos-text { margin-top:12px; color:#ffb3b3; font-size:18px; }-->
+
+<!--/* SIREN BUTTON */-->
+<!--.siren-button {-->
+<!--  margin-top:15px; padding:15px 35px; font-size:20px; font-weight:700;-->
+<!--  border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer;-->
+<!--  box-shadow:0 0 25px rgba(255,0,0,1); transition: transform 0.2s ease;-->
+<!--}-->
+<!--.siren-button:hover { transform:scale(1.05); }-->
+
+<!--/* CALL BUTTONS */-->
+<!--.call-buttons {-->
+<!--  display:flex; justify-content:center; gap:15px; width:100%; padding:0 20px; margin-top:15px;-->
+<!--}-->
+<!--.call-btn {-->
+<!--  flex:1; padding:12px; font-size:18px; font-weight:700; border:none; border-radius:10px;-->
+<!--  background:#ff0000; color:white; cursor:pointer; display:flex; align-items:center; justify-content:center;-->
+<!--  gap:8px; box-shadow:0 0 25px rgba(255,255,255,0.3);-->
+<!--}-->
+<!--.call-btn img { width:26px; height:26px; }-->
+
+<!--/* NAVBAR */-->
+<!--.nav { margin-top:auto; width:100%; display:flex; justify-content:space-around; padding:12px 0;-->
+<!--  background:#1a0000; border-top:2px solid rgba(255,255,255,0.2);-->
+<!--}-->
+<!--.nav button { background:none; border:none; color:white; font-size:14px; display:flex; flex-direction:column; align-items:center; cursor:pointer;}-->
+<!--.nav img { width:28px; height:28px; filter:brightness(0) invert(1); margin-bottom:5px; }-->
+
+<!--/* PROFILE MENU */-->
+<!--.profile-container {-->
+<!--  display:none; position:fixed; top:0; left:0; width:100%; height:100%;-->
+<!--  background:rgba(0,0,0,0.95); padding:20px; overflow-y:auto;-->
+<!--}-->
+<!--.profile-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }-->
+<!--.profile-header h2 { color:#ff4b4b; font-size:24px; }-->
+<!--.profile-container label { margin-top:10px; color:#ffb3b3; font-size:14px; display:block; }-->
+<!--.profile-container input { width:100%; margin-top:4px; padding:10px; border-radius:8px; border:none; background:#1a1a1a; color:white; }-->
+<!--.profile-container button { margin-top:15px; width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white; font-weight:700; box-shadow:0 0 20px rgba(255,0,0,1); cursor:pointer; }-->
+
+<!--/* PROFILE MENU TOGGLE BUTTON */-->
+<!--.kebab-btn { position:absolute; top:15px; left:15px; width:30px; height:30px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; }-->
+<!--.kebab-btn span { display:block; height:4px; width:100%; background:white; border-radius:2px; }-->
+<!--</style>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--<div class="main" id="sosMain">-->
+<!--  <div class="kebab-btn" id="profileMenuBtn">-->
+<!--    <span></span><span></span><span></span>-->
+<!--  </div>-->
+
+<!--  <button class="sos-button" id="sosBtn">SOS</button>-->
+<!--  <div class="sos-text">Tap to trigger emergency alert</div>-->
+
+<!--  <button class="siren-button" id="sirenBtn">🚨 Siren</button>-->
+
+<!--  &lt;!&ndash; CALL BUTTONS &ndash;&gt;-->
+<!--  <div class="call-buttons">-->
+<!--    <button class="call-btn" onclick="window.location.href='tel:100'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 100-->
+<!--    </button>-->
+<!--    <button class="call-btn" onclick="window.location.href='tel:112'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 112-->
+<!--    </button>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; PROFILE MENU &ndash;&gt;-->
+<!--<div class="profile-container" id="profileMenu">-->
+<!--  <div class="profile-header">-->
+<!--    <h2>Personal Details</h2>-->
+<!--    <button id="closeProfile">✖</button>-->
+<!--  </div>-->
+<!--  <label>Name</label><input id="name">-->
+<!--  <label>Email</label><input id="email">-->
+<!--  <label>Address</label><input id="address">-->
+<!--  <label>Blood Group</label><input id="bloodGroup">-->
+<!--  <label>State</label><input id="state">-->
+<!--  <label>District</label><input id="district">-->
+<!--  <button id="updateProfile">Update</button>-->
+<!--  <button id="logoutBtn">Log Out</button>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; NAV &ndash;&gt;-->
+<!--<div class="nav">-->
+<!--  <button onclick="window.location.href='sos_dashboard.html'"><img src="https://cdn-icons-png.flaticon.com/512/25/25694.png">Home</button>-->
+<!--  <button onclick="window.location.href='location.html'"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">Location</button>-->
+<!--  <button onclick="window.location.href='settings.html'"><img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">Settings</button>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--const profileBtn = document.getElementById("profileMenuBtn");-->
+<!--const profileMenu = document.getElementById("profileMenu");-->
+<!--const closeProfile = document.getElementById("closeProfile");-->
+<!--profileBtn.addEventListener("click", ()=> profileMenu.style.display="block");-->
+<!--closeProfile.addEventListener("click", ()=> profileMenu.style.display="none");-->
+
+<!--/* Load profile data */-->
+<!--window.onload = ()=> {-->
+<!--  document.getElementById("name").value = localStorage.getItem("name")||"";-->
+<!--  document.getElementById("email").value = localStorage.getItem("email")||"";-->
+<!--  document.getElementById("address").value = localStorage.getItem("address")||"";-->
+<!--  document.getElementById("bloodGroup").value = localStorage.getItem("bloodGroup")||"";-->
+<!--  document.getElementById("state").value = localStorage.getItem("state")||"";-->
+<!--  document.getElementById("district").value = localStorage.getItem("district")||"";-->
+<!--};-->
+
+<!--/* Update profile */-->
+<!--document.getElementById("updateProfile").addEventListener("click", ()=>{-->
+<!--  localStorage.setItem("name", document.getElementById("name").value);-->
+<!--  localStorage.setItem("email", document.getElementById("email").value);-->
+<!--  localStorage.setItem("address", document.getElementById("address").value);-->
+<!--  localStorage.setItem("bloodGroup", document.getElementById("bloodGroup").value);-->
+<!--  localStorage.setItem("state", document.getElementById("state").value);-->
+<!--  localStorage.setItem("district", document.getElementById("district").value);-->
+<!--  alert("✅ Profile updated!");-->
+<!--});-->
+
+<!--/* Logout */-->
+<!--document.getElementById("logoutBtn").addEventListener("click", ()=>{-->
+<!--  localStorage.clear();-->
+<!--  window.location.href="register.html";-->
+<!--});-->
+
+<!--/* SOS Functionality */-->
+<!--const sosBtn = document.getElementById("sosBtn");-->
+<!--sosBtn.addEventListener("click", async ()=>{-->
+<!--  alert("🚨 SOS Activated!");-->
+<!--  const sosMessage = localStorage.getItem("sosMessage") || "Emergency! Please help me!";-->
+<!--  const contacts = JSON.parse(localStorage.getItem("emergencyContacts") || '[]');-->
+
+<!--  // Request location-->
+<!--  navigator.geolocation.getCurrentPosition((pos)=>{-->
+<!--    const latitude = pos.coords.latitude;-->
+<!--    const longitude = pos.coords.longitude;-->
+<!--    contacts.forEach(contact=>{-->
+<!--      window.open(`sms:${contact}?body=${encodeURIComponent(sosMessage + " My location: https://maps.google.com/?q=" + latitude + "," + longitude)}`);-->
+<!--    });-->
+<!--  }, (err)=>{-->
+<!--    alert("❌ Location permission denied!");-->
+<!--  });-->
+
+<!--  // Record video/audio-->
+<!--  try {-->
+<!--    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });-->
+<!--    const recorder = new MediaRecorder(stream);-->
+<!--    const chunks = [];-->
+<!--    recorder.ondataavailable = e => chunks.push(e.data);-->
+<!--    recorder.onstop = () => {-->
+<!--      const blob = new Blob(chunks,{type:"video/webm"});-->
+<!--      const a = document.createElement("a");-->
+<!--      a.href = URL.createObjectURL(blob);-->
+<!--      a.download = "SOS_recording.webm";-->
+<!--      a.click();-->
+<!--      stream.getTracks().forEach(t => t.stop());-->
+<!--      alert("✅ Recording saved.");-->
+<!--    };-->
+<!--    recorder.start();-->
+<!--    setTimeout(()=> recorder.stop(), 300000); // Stop after 5 min-->
+<!--  } catch(e) {-->
+<!--    alert("❌ Allow microphone and camera for recording!");-->
+<!--  }-->
+<!--});-->
+
+<!--/* Siren */-->
+<!--const sirenBtn = document.getElementById("sirenBtn");-->
+<!--let sirenAudio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");-->
+<!--let sirenPlaying = false;-->
+<!--sirenBtn.addEventListener("click", ()=>{-->
+<!--  if(!sirenPlaying){-->
+<!--    sirenAudio.loop = true;-->
+<!--    sirenAudio.play();-->
+<!--    sirenBtn.textContent="⏸ Pause Siren";-->
+<!--    sirenPlaying = true;-->
+<!--  } else {-->
+<!--    sirenAudio.pause();-->
+<!--    sirenBtn.textContent="🚨 Siren";-->
+<!--    sirenPlaying = false;-->
+<!--  }-->
+<!--});-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--<meta charset="UTF-8" />-->
+<!--<meta name="viewport" content="width=device-width, initial-scale=1.0" />-->
+<!--<title>Emergency SOS — OneShield</title>-->
+<!--<style>-->
+<!--/* GLOBAL STYLES */-->
+<!--* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}-->
+<!--body {-->
+<!--  background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%);-->
+<!--  color:#fff; display:flex; flex-direction:column; min-height:100vh; align-items:center;-->
+<!--  padding:0 10px;-->
+<!--  position:relative;-->
+<!--}-->
+<!--.main { display:flex; flex-direction:column; align-items:center; margin-top:15px; }-->
+
+<!--/* SOS BUTTON */-->
+<!--.sos-button {-->
+<!--  width:260px; height:260px; border-radius:50%;-->
+<!--  background: radial-gradient(circle,#ff0000,#800000);-->
+<!--  color:white; font-size:52px; font-weight:700; border:none; cursor:pointer;-->
+<!--  box-shadow:0 0 50px rgba(255,0,0,0.9);-->
+<!--  animation:glow 1.5s infinite alternate;-->
+<!--}-->
+<!--@keyframes glow {-->
+<!--  from { box-shadow:0 0 20px rgba(255,0,0,0.6);}-->
+<!--  to { box-shadow:0 0 70px rgba(255,0,0,1);}-->
+<!--}-->
+<!--.sos-text { margin-top:12px; color:#ffb3b3; font-size:18px; text-align:center; }-->
+
+<!--/* SIREN BUTTON */-->
+<!--.siren-button {-->
+<!--  margin-top:15px; padding:15px 35px; font-size:20px; font-weight:700;-->
+<!--  border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer;-->
+<!--  box-shadow:0 0 25px rgba(255,0,0,1); transition: transform 0.2s ease;-->
+<!--}-->
+<!--.siren-button:hover { transform:scale(1.05); }-->
+
+<!--/* CALL BUTTONS */-->
+<!--.call-buttons {-->
+<!--  display:flex; justify-content:center; gap:15px; width:100%; padding:0 20px; margin-top:15px;-->
+<!--}-->
+<!--.call-btn {-->
+<!--  flex:1; padding:12px; font-size:18px; font-weight:700; border:none; border-radius:10px;-->
+<!--  background:#ff0000; color:white; cursor:pointer; display:flex; align-items:center; justify-content:center;-->
+<!--  gap:8px; box-shadow:0 0 25px rgba(255,255,255,0.3);-->
+<!--}-->
+<!--.call-btn img { width:26px; height:26px; }-->
+
+<!--/* NAVBAR */-->
+<!--.nav { margin-top:auto; width:100%; display:flex; justify-content:space-around; padding:12px 0;-->
+<!--  background:#1a0000; border-top:2px solid rgba(255,255,255,0.2);-->
+<!--}-->
+<!--.nav button { background:none; border:none; color:white; font-size:14px; display:flex; flex-direction:column; align-items:center; cursor:pointer;}-->
+<!--.nav img { width:28px; height:28px; filter:brightness(0) invert(1); margin-bottom:5px; }-->
+
+<!--/* PROFILE MENU */-->
+<!--.profile-container {-->
+<!--  display:none; position:fixed; top:0; left:0; width:100%; height:100%;-->
+<!--  background:rgba(0,0,0,0.95); padding:20px; overflow-y:auto; justify-content:center; align-items:center;-->
+<!--  z-index:1000;-->
+<!--}-->
+<!--.profile-card {-->
+<!--  background:#1a0000; border-radius:20px; padding:20px; width:90%; max-width:350px;-->
+<!--  display:flex; flex-direction:column; align-items:center; gap:10px;-->
+<!--}-->
+<!--.profile-header {-->
+<!--  display:flex; justify-content:flex-start; align-items:center; width:100%; margin-bottom:15px;-->
+<!--}-->
+<!--.profile-header img {-->
+<!--  width:28px; height:28px; cursor:pointer;-->
+<!--}-->
+<!--.profile-header .logo {-->
+<!--  flex:1; display:flex; justify-content:center;-->
+<!--}-->
+<!--.profile-header .logo img { width:60px; height:60px; }-->
+<!--.profile-content { width:100%; display:flex; flex-direction:column; gap:10px; }-->
+<!--.profile-content label { color:#ffb3b3; font-size:14px; }-->
+<!--.profile-content input {-->
+<!--  width:100%; padding:10px; border-radius:8px; border:none; background:#1a1a1a; color:white;-->
+<!--}-->
+<!--.profile-content button {-->
+<!--  width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white;-->
+<!--  font-weight:700; box-shadow:0 0 20px rgba(255,0,0,1); cursor:pointer;-->
+<!--}-->
+
+<!--/* HAMBURGER BUTTON */-->
+<!--.hamburger-btn {-->
+<!--  position:absolute; top:15px; left:15px;-->
+<!--  font-size:28px;-->
+<!--  cursor:pointer;-->
+<!--  color:white;-->
+<!--  z-index:1000;-->
+<!--}-->
+<!--</style>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--&lt;!&ndash; HAMBURGER &ndash;&gt;-->
+<!--<div class="hamburger-btn" id="profileMenuBtn">☰</div>-->
+
+<!--&lt;!&ndash; MAIN SOS &ndash;&gt;-->
+<!--<div class="main" id="sosMain">-->
+<!--  <button class="sos-button" id="sosBtn">SOS</button>-->
+<!--  <div class="sos-text">Tap to trigger emergency alert</div>-->
+<!--  <button class="siren-button" id="sirenBtn">🚨 Siren</button>-->
+
+<!--  &lt;!&ndash; CALL BUTTONS &ndash;&gt;-->
+<!--  <div class="call-buttons">-->
+<!--    <button class="call-btn" onclick="window.location.href='tel:100'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 100-->
+<!--    </button>-->
+<!--    <button class="call-btn" onclick="window.location.href='tel:112'">-->
+<!--      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 112-->
+<!--    </button>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; PROFILE MENU &ndash;&gt;-->
+<!--<div class="profile-container" id="profileMenu">-->
+<!--  <div class="profile-card">-->
+<!--    <div class="profile-header">-->
+<!--      <img id="closeProfile" src="https://cdn-icons-png.flaticon.com/512/545/545680.png" alt="Back">-->
+<!--      <div class="logo">-->
+<!--        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="SOS Logo">-->
+<!--      </div>-->
+<!--    </div>-->
+<!--    <div class="profile-content">-->
+<!--      <label>Username</label><input id="username" value="">-->
+<!--      <label>Mobile Number</label><input id="mobile" value="">-->
+<!--      <label>Email</label><input id="email" value="">-->
+<!--      <label>Address</label><input id="address" value="">-->
+<!--      <label>State</label><input id="state" value="">-->
+<!--      <label>District</label><input id="district" value="">-->
+<!--      <button id="updateProfile">Update</button>-->
+<!--      <button id="logoutBtn">Log Out</button>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; NAVBAR &ndash;&gt;-->
+<!--<div class="nav">-->
+<!--  <button onclick="window.location.href='sos_dashboard.html'"><img src="https://cdn-icons-png.flaticon.com/512/25/25694.png">Home</button>-->
+<!--  <button onclick="window.location.href='location.html'"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">Location</button>-->
+<!--  <button onclick="window.location.href='settings.html'"><img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">Settings</button>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--const profileBtn = document.getElementById("profileMenuBtn");-->
+<!--const profileMenu = document.getElementById("profileMenu");-->
+<!--const closeProfile = document.getElementById("closeProfile");-->
+
+<!--profileBtn.addEventListener("click", ()=> profileMenu.style.display="flex");-->
+<!--closeProfile.addEventListener("click", ()=> profileMenu.style.display="none");-->
+
+<!--/* Load profile data */-->
+<!--window.onload = ()=> {-->
+<!--  document.getElementById("username").value = localStorage.getItem("username")||"";-->
+
+<!--  // Autofill mobile number from registration or saved value-->
+<!--  document.getElementById("mobile").value = localStorage.getItem("userPhone") || localStorage.getItem("mobile") || "";-->
+
+<!--  document.getElementById("email").value = localStorage.getItem("email")||"";-->
+<!--  document.getElementById("address").value = localStorage.getItem("address")||"";-->
+<!--  document.getElementById("state").value = localStorage.getItem("state")||"";-->
+<!--  document.getElementById("district").value = localStorage.getItem("district")||"";-->
+<!--};-->
+
+<!--/* Update profile */-->
+<!--document.getElementById("updateProfile").addEventListener("click", ()=>{-->
+<!--  localStorage.setItem("username", document.getElementById("username").value);-->
+<!--  localStorage.setItem("mobile", document.getElementById("mobile").value);-->
+<!--  localStorage.setItem("email", document.getElementById("email").value);-->
+<!--  localStorage.setItem("address", document.getElementById("address").value);-->
+<!--  localStorage.setItem("state", document.getElementById("state").value);-->
+<!--  localStorage.setItem("district", document.getElementById("district").value);-->
+<!--  alert("✅ Profile updated!");-->
+<!--});-->
+
+<!--/* Logout */-->
+<!--document.getElementById("logoutBtn").addEventListener("click", ()=>{-->
+<!--  localStorage.clear();-->
+<!--  window.location.href="register.html";-->
+<!--});-->
+
+<!--/* SOS Button */-->
+<!--const sosBtn = document.getElementById("sosBtn");-->
+<!--sosBtn.addEventListener("click", async ()=>{-->
+<!--  alert("🚨 SOS Activated!");-->
+<!--  const sosMessage = localStorage.getItem("sosMessage") || "Emergency! Please help me!";-->
+<!--  const contacts = JSON.parse(localStorage.getItem("emergencyContacts") || '[]');-->
+
+<!--  navigator.geolocation.getCurrentPosition((pos)=>{-->
+<!--    const latitude = pos.coords.latitude;-->
+<!--    const longitude = pos.coords.longitude;-->
+<!--    contacts.forEach(contact=>{-->
+<!--      window.open(`sms:${contact}?body=${encodeURIComponent(sosMessage + " My location: https://maps.google.com/?q=" + latitude + "," + longitude)}`);-->
+<!--    });-->
+<!--  }, (err)=>{-->
+<!--    alert("❌ Location permission denied!");-->
+<!--  });-->
+
+<!--  try {-->
+<!--    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });-->
+<!--    const recorder = new MediaRecorder(stream);-->
+<!--    const chunks = [];-->
+<!--    recorder.ondataavailable = e => chunks.push(e.data);-->
+<!--    recorder.onstop = () => {-->
+<!--      const blob = new Blob(chunks,{type:"video/webm"});-->
+<!--      const a = document.createElement("a");-->
+<!--      a.href = URL.createObjectURL(blob);-->
+<!--      a.download = "SOS_recording.webm";-->
+<!--      a.click();-->
+<!--      stream.getTracks().forEach(t => t.stop());-->
+<!--      alert("✅ Recording saved.");-->
+<!--    };-->
+<!--    recorder.start();-->
+<!--    setTimeout(()=> recorder.stop(), 300000);-->
+<!--  } catch(e) {-->
+<!--    alert("❌ Allow microphone and camera for recording!");-->
+<!--  }-->
+<!--});-->
+
+<!--/* Siren */-->
+<!--const sirenBtn = document.getElementById("sirenBtn");-->
+<!--let sirenAudio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");-->
+<!--let sirenPlaying = false;-->
+<!--sirenBtn.addEventListener("click", ()=>{-->
+<!--  if(!sirenPlaying){-->
+<!--    sirenAudio.loop = true;-->
+<!--    sirenAudio.play();-->
+<!--    sirenBtn.textContent="⏸ Pause Siren";-->
+<!--    sirenPlaying = true;-->
+<!--  } else {-->
+<!--    sirenAudio.pause();-->
+<!--    sirenBtn.textContent="🚨 Siren";-->
+<!--    sirenPlaying = false;-->
+<!--  }-->
+<!--});-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS Dashboard — OneShield</title>
+<style>
+/* GLOBAL STYLES */
+* {margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}
+body { background: linear-gradient(180deg,#000 0%,#1a0000 60%,#2b0000 100%); color:#fff; display:flex; flex-direction:column; min-height:100vh; align-items:center; padding:0 10px; position:relative; }
+.main { display:flex; flex-direction:column; align-items:center; margin-top:15px; }
+
+/* SOS BUTTON */
+.sos-button { width:260px; height:260px; border-radius:50%; background: radial-gradient(circle,#ff0000,#800000); color:white; font-size:52px; font-weight:700; border:none; cursor:pointer; box-shadow:0 0 50px rgba(255,0,0,0.9); animation:glow 1.5s infinite alternate; }
+@keyframes glow { from { box-shadow:0 0 20px rgba(255,0,0,0.6);} to { box-shadow:0 0 70px rgba(255,0,0,1);} }
+.sos-text { margin-top:12px; color:#ffb3b3; font-size:18px; text-align:center; }
+
+/* SIREN BUTTON */
+.siren-button { margin-top:15px; padding:15px 35px; font-size:20px; font-weight:700; border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer; box-shadow:0 0 25px rgba(255,0,0,1); transition: transform 0.2s ease; }
+.siren-button:hover { transform:scale(1.05); }
+
+/* CALL BUTTONS */
+.call-buttons { display:flex; justify-content:center; gap:15px; width:100%; padding:0 20px; margin-top:15px; }
+.call-btn { flex:1; padding:12px; font-size:18px; font-weight:700; border:none; border-radius:10px; background:#ff0000; color:white; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 0 25px rgba(255,255,255,0.3); }
+.call-btn img { width:26px; height:26px; }
+
+/* NAVBAR */
+.nav { margin-top:auto; width:100%; display:flex; justify-content:space-around; padding:12px 0; background:#1a0000; border-top:2px solid rgba(255,255,255,0.2); position:fixed; bottom:0; box-shadow:0 -5px 15px rgba(255,0,0,0.2);}
+.nav button { background:none; border:none; color:white; font-size:14px; display:flex; flex-direction:column; align-items:center; cursor:pointer; transition:0.3s; }
+.nav img { width:28px; height:28px; filter:brightness(0) invert(1); margin-bottom:5px; }
+.nav button:hover { transform: scale(1.15); }
+.nav button:hover img { filter:brightness(0) invert(1) drop-shadow(0 0 16px red); }
+
+/* PROFILE MENU */
+.profile-container { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); padding:20px; overflow-y:auto; justify-content:center; align-items:center; z-index:1000; }
+.profile-card { background:#1a0000; border-radius:20px; padding:20px; width:90%; max-width:350px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.profile-header { display:flex; justify-content:flex-start; align-items:center; width:100%; margin-bottom:15px; }
+.profile-header img { width:28px; height:28px; cursor:pointer; }
+.profile-header .logo { flex:1; display:flex; justify-content:center; }
+.profile-header .logo img { width:60px; height:60px; }
+.profile-content { width:100%; display:flex; flex-direction:column; gap:10px; }
+.profile-content label { color:#ffb3b3; font-size:14px; }
+.profile-content input { width:100%; padding:10px; border-radius:8px; border:none; background:#1a1a1a; color:white; }
+.profile-content button { width:100%; padding:12px; border:none; border-radius:10px; background:red; color:white; font-weight:700; box-shadow:0 0 20px rgba(255,0,0,1); cursor:pointer; }
+
+/* HAMBURGER */
+.hamburger-btn { position:absolute; top:15px; left:15px; font-size:28px; cursor:pointer; color:white; z-index:1000; }
+</style>
+</head>
+<body>
+
+<!-- HAMBURGER -->
+<div class="hamburger-btn" id="profileMenuBtn">☰</div>
+
+<!-- MAIN SOS -->
+<div class="main" id="sosMain">
+  <button class="sos-button" id="sosBtn">SOS</button>
+  <div class="sos-text">Tap to trigger emergency alert</div>
+  <button class="siren-button" id="sirenBtn">🚨 Siren</button>
+
+  <!-- CALL BUTTONS -->
+  <div class="call-buttons">
+    <button class="call-btn" onclick="window.location.href='tel:100'">
+      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 100
+    </button>
+    <button class="call-btn" onclick="window.location.href='tel:112'">
+      <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png"> Call 112
+    </button>
+  </div>
+</div>
+
+<!-- PROFILE MENU -->
+<div class="profile-container" id="profileMenu">
+  <div class="profile-card">
+    <div class="profile-header">
+      <img id="closeProfile" src="https://cdn-icons-png.flaticon.com/512/545/545680.png" alt="Close">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="SOS Logo">
+      </div>
+    </div>
+    <div class="profile-content">
+      <label>Username</label><input id="username" value="">
+      <label>Mobile Number</label><input id="mobile" value="">
+      <label>Email</label><input id="email" value="">
+      <label>Address</label><input id="address" value="">
+      <label>State</label><input id="state" value="">
+      <label>District</label><input id="district" value="">
+      <button id="updateProfile">Update</button>
+      <button id="logoutBtn">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="nav">
+  <button onclick="window.location.href='{% url 'sos_dashboard' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png">Home
+  </button>
+  <button onclick="window.location.href='{% url 'location' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">Location
+  </button>
+  <button onclick="window.location.href='{% url 'settings' %}'">
+    <img src="https://cdn-icons-png.flaticon.com/512/3524/3524659.png">Settings
+  </button>
+</div>
+
+<script>
+const profileBtn = document.getElementById("profileMenuBtn");
+const profileMenu = document.getElementById("profileMenu");
+const closeProfile = document.getElementById("closeProfile");
+
+profileBtn.addEventListener("click", ()=> profileMenu.style.display="flex");
+closeProfile.addEventListener("click", ()=> profileMenu.style.display="none");
+
+/* Load profile data */
+window.onload = ()=> {
+  document.getElementById("username").value = localStorage.getItem("username")||"";
+  document.getElementById("mobile").value = localStorage.getItem("mobile")||"";
+  document.getElementById("email").value = localStorage.getItem("email")||"";
+  document.getElementById("address").value = localStorage.getItem("address")||"";
+  document.getElementById("state").value = localStorage.getItem("state")||"";
+  document.getElementById("district").value = localStorage.getItem("district")||"";
+};
+
+/* Update profile */
+document.getElementById("updateProfile").addEventListener("click", ()=>{
+  localStorage.setItem("username", document.getElementById("username").value);
+  localStorage.setItem("mobile", document.getElementById("mobile").value);
+  localStorage.setItem("email", document.getElementById("email").value);
+  localStorage.setItem("address", document.getElementById("address").value);
+  localStorage.setItem("state", document.getElementById("state").value);
+  localStorage.setItem("district", document.getElementById("district").value);
+  alert("✅ Profile updated!");
+});
+
+/* Logout */
+document.getElementById("logoutBtn").addEventListener("click", ()=>{
+  localStorage.clear();
+  window.location.href="{% url 'register' %}";
+});
+
+/* SOS button */
+const sosBtn = document.getElementById("sosBtn");
+<!--sosBtn.addEventListener("click", async ()=>{-->
+<!--  alert("🚨 SOS Activated!");-->
+<!--  const sosMessage = localStorage.getItem("sosMessage") || "Emergency! Please help me!";-->
+<!--  const contacts = JSON.parse(localStorage.getItem("emergencyContacts") || '[]');-->
+
+<!--  navigator.geolocation.getCurrentPosition((pos)=>{-->
+<!--    const latitude = pos.coords.latitude;-->
+<!--    const longitude = pos.coords.longitude;-->
+<!--    contacts.forEach(contact=>{-->
+<!--      window.open(`sms:${contact}?body=${encodeURIComponent(sosMessage + " My location: https://maps.google.com/?q=" + latitude + "," + longitude)}`);-->
+<!--    });-->
+<!--  }, ()=>{ alert("❌ Location permission denied!"); });-->
+
+<!--  try {-->
+<!--    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });-->
+<!--    const recorder = new MediaRecorder(stream);-->
+<!--    const chunks = [];-->
+<!--    recorder.ondataavailable = e => chunks.push(e.data);-->
+<!--    recorder.onstop = () => {-->
+<!--      const blob = new Blob(chunks,{type:"video/webm"});-->
+<!--      const a = document.createElement("a");-->
+<!--      a.href = URL.createObjectURL(blob);-->
+<!--      a.download = "SOS_recording.webm";-->
+<!--      a.click();-->
+<!--      stream.getTracks().forEach(t => t.stop());-->
+<!--      alert("✅ Recording saved.");-->
+<!--    };-->
+<!--    recorder.start();-->
+<!--    setTimeout(()=> recorder.stop(), 300000); // 5 min-->
+<!--  } catch(e) { alert("❌ Allow microphone and camera for recording!"); }-->
+<!--});-->
+
+
+
+sosBtn.addEventListener("click", async ()=> {
+    alert("🚨 SOS Activated!");
+
+    const sosMessage = localStorage.getItem("sosMessage") || "Emergency! Please help me!";
+    const contacts = JSON.parse(localStorage.getItem("emergencyContacts") || '[]');
+
+    if (!navigator.geolocation || !navigator.mediaDevices) {
+        alert("❌ Geolocation or media devices not supported!");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+        const latitude = pos.coords.latitude;
+        const longitude = pos.coords.longitude;
+
+        // Open SMS for emergency contacts
+        contacts.forEach(contact => {
+            window.open(`sms:${contact}?body=${encodeURIComponent(sosMessage + " My location: https://maps.google.com/?q=" + latitude + "," + longitude)}`);
+        });
+
+        // Capture audio/video
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+            const recorder = new MediaRecorder(stream);
+            const chunks = [];
+            recorder.ondataavailable = e => chunks.push(e.data);
+            recorder.onstop = async () => {
+    const blob = new Blob(chunks, { type: "video/webm" });
+    const formData = new FormData();
+    formData.append("sos_media", blob, "sos_recording.webm");
+    formData.append("latitude", latitude);
+    formData.append("longitude", longitude);
+    formData.append("user", 1); // your logged-in user's ID
+
+    const res = await fetch("/account/upload_sos/", { method: "POST", body: formData });
+    const data = await res.json();
+
+    if (data.status === "success") {
+        alert(`✅ SOS uploaded! Link: ${data.url}`);
+    } else {
+        alert("❌ Failed to upload SOS data.");
+    }
+
+    stream.getTracks().forEach(t => t.stop());
+};
+;
+            recorder.start();
+            setTimeout(() => recorder.stop(), 15000); // record for 1 min
+        } catch(e) {
+            alert("❌ Allow microphone and camera for recording!");
+        }
+    }, () => { alert("❌ Location permission denied!"); });
+});
+
+/* Siren button */
+const sirenBtn = document.getElementById("sirenBtn");
+let sirenAudio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+let sirenPlaying = false;
+sirenBtn.addEventListener("click", ()=>{
+  if(!sirenPlaying){
+    sirenAudio.loop = true;
+    sirenAudio.play();
+    sirenBtn.textContent="⏸ Pause Siren";
+    sirenPlaying = true;
+  } else {
+    sirenAudio.pause();
+    sirenBtn.textContent="🚨 Siren";
+    sirenPlaying = false;
+  }
+});
+</script>
+
+</body>
+</html>
+

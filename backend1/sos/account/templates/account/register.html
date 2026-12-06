@@ -1,0 +1,96 @@
+<!--{% load static %}-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--  <title>Register - SOS App</title>-->
+<!--  <link rel="stylesheet" href="{% static 'css/style.css' %}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="container">-->
+
+<!--  <div class="title-box">-->
+<!--    <div class="sos-logo">SOS</div>-->
+<!--    <h2>Create Account</h2>-->
+<!--    <p class="subtitle">Register with your phone number</p>-->
+<!--  </div>-->
+
+<!--  {% if messages %}-->
+<!--    <div>-->
+<!--      {% for message in messages %}-->
+<!--        <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">-->
+<!--          {{ message }}-->
+<!--        </div>-->
+<!--      {% endfor %}-->
+<!--    </div>-->
+<!--  {% endif %}-->
+
+<!--  <form method="POST">-->
+<!--    {% csrf_token %}-->
+
+<!--    <label>Phone Number</label>-->
+<!--    <input type="text" name="phone" placeholder="Enter phone number" required />-->
+
+<!--    <label>Password</label>-->
+<!--    <input type="password" name="password" placeholder="Enter password" required />-->
+
+<!--    <button type="submit" class="register-btn">Register</button>-->
+
+<!--    <p class="login-link">-->
+<!--      Already have an account?-->
+<!--      <a href="{% url 'login' %}">Login Now</a>-->
+<!--    </p>-->
+<!--  </form>-->
+<!--    <form method="POST">-->
+<!--  {% csrf_token %}-->
+<!--  <label>Phone Number</label>-->
+<!--  <input type="text" name="phone" placeholder="Enter phone number" required>-->
+<!--  <label>Password</label>-->
+<!--  <input type="password" name="password" placeholder="Enter password" required>-->
+<!--  <button type="submit" class="register-btn">Register</button>-->
+<!--</form>-->
+
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - SOS App</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container">
+  <div class="title-box">
+    <div class="sos-logo">SOS</div>
+    <h2>Register</h2>
+    <p class="subtitle">Sign up with your phone number</p>
+  </div>
+
+  {% if error_message %}
+    <script>alert("{{ error_message }}");</script>
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <label>Phone Number</label>
+    <input type="text" name="phone" placeholder="Enter phone number" required>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter password" required>
+
+    <button type="submit" class="register-btn">Register</button>
+
+    <p class="login-link">
+      Already have an account? <a href="{% url 'login' %}">Login</a>
+    </p>
+  </form>
+</div>
+</body>
+</html>
+
+

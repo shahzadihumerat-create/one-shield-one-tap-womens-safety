@@ -1,0 +1,46 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP - SOS App</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container">
+  <div class="title-box">
+    <div class="sos-logo">SOS</div>
+    <h2>Verify OTP</h2>
+    <p class="subtitle">Enter the OTP sent to your phone</p>
+  </div>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label>Enter OTP</label>
+    <input type="text" name="otp" placeholder="Enter the 6-digit OTP" required>
+
+    <button type="submit" class="register-btn">Verify</button>
+
+    <p class="login-link">
+      Didn't receive OTP? <a href="{% url 'register' %}">Resend</a>
+    </p>
+  </form>
+</div>
+
+<!-- Alert Messages -->
+{% if error_message %}
+<script>
+    alert("{{ error_message }}");
+</script>
+{% endif %}
+
+{% if success_message %}
+<script>
+    alert("{{ success_message }}");
+</script>
+{% endif %}
+
+</body>
+</html>

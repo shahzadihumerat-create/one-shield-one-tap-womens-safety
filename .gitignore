@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+
+# Database
+db.sqlite3
+
+# Sensitive credentials
+.env
+# Sensitive Django configuration
+sos/sos/settings.py
+
+# Uploaded files
+sos/sos_uploads/
+
+# ZIP backup
+soszip.zip
+main.py# Protect all Django settings and credentials
+**/settings.py
+**/.env
+
+# Exclude virtual environments
+**/.venv/
+**/venv/
+
+# Exclude uploaded files
+**/sos_uploads/
+main.py

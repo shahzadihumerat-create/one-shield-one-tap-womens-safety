@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit SOS Message</title>
+</head>
+
+<body style="margin:0; padding:0; height:100%; font-family:'Poppins', sans-serif; background:black; color:white;">
+
+<div style="
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:calc(100% - 70px);
+    text-align:center;
+">
+
+    <h1 style="font-size:24px; font-weight:bold; margin-bottom:20px; text-shadow:0 0 8px red; color:white;">
+        Edit SOS Message
+    </h1>
+
+    <label for="sosMessage" style="font-size:18px; margin-bottom:10px; display:block; color:white;">
+        Your SOS Message:
+    </label>
+
+    <textarea id="sosMessage"
+        placeholder="Type your emergency message here..."
+        maxlength="160"
+        style="
+            width:300px;
+            max-width:90%;
+            height:120px;
+            padding:10px;
+            font-size:16px;
+            background:#1a1a1a;
+            color:white;
+            border:2px solid red;
+            border-radius:12px;
+            resize:none;
+            text-align:center;
+        "
+    ></textarea>
+
+    <div id="charCount" style="margin-top:5px; font-size:14px; color:white; text-shadow:0 0 3px red;">
+        0 / 160
+    </div>
+
+    <button onclick="saveMessage()" style="
+        margin-top:15px;
+        padding:12px 25px;
+        font-size:18px;
+        font-weight:bold;
+        color:black;
+        background:red;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        box-shadow:0 0 10px red;
+        transition:all 0.3s;
+    ">Save Message</button>
+
+</div>
+
+<!-- NAVIGATION -->
+<nav style="
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    background:black;
+    padding:10px 0;
+    position:fixed;
+    bottom:0;
+    width:100%;
+">
+    <!-- HOME -->
+    <a href="{% url 'sos_dashboard' %}" style="color:white; text-align:center; text-decoration:none; font-size:12px; display:flex; flex-direction:column; align-items:center;">
+        <svg viewBox="0 0 24 24" style="width:35px; height:35px; margin-bottom:5px; filter:drop-shadow(0 0 6px red);">
+            <path fill="white" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+        Home
+    </a>
+
+    <!-- LOCATION -->
+    <a href="{% url 'location' %}" style="color:white; text-align:center; text-decoration:none; font-size:12px; display:flex; flex-direction:column; align-items:center;">
+        <svg viewBox="0 0 24 24" style="width:35px; height:35px; margin-bottom:5px; filter:drop-shadow(0 0 6px red);">
+            <path fill="red" d="M12 2C8.13 2 5 5.13 5 9c0 4.25 7 13 7 13s7-8.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/>
+        </svg>
+        Location
+    </a>
+
+    <!-- SETTINGS -->
+    <a href="{% url 'settings' %}" style="color:white; text-align:center; text-decoration:none; font-size:12px; display:flex; flex-direction:column; align-items:center;">
+        <svg viewBox="0 0 24 24" style="width:35px; height:35px; margin-bottom:5px; filter:drop-shadow(0 0 6px red);">
+            <path fill="white" d="M19.43 12.98c.04-.32.07-.66.07-1s-.03-.68-.07-1l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98L14.5 2h-5l-.38 2.13c-.61.25-1.17.58-1.69.98l-2.49-1c-.23-.09-.5 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.66-.07 1s.03.68.07 1l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98L9.5 22h5l.38-2.13c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.09.5 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+        </svg>
+        Settings
+    </a>
+</nav>
+
+<script>
+    const textarea = document.getElementById('sosMessage');
+    const charCount = document.getElementById('charCount');
+
+    if(localStorage.getItem('sosMessage')) {
+        textarea.value = localStorage.getItem('sosMessage');
+        charCount.textContent = `${textarea.value.length} / 160`;
+    }
+
+    textarea.addEventListener('input', () => {
+        charCount.textContent = `${textarea.value.length} / 160`;
+    });
+
+    function saveMessage() {
+        const message = textarea.value.trim();
+        if(message === "") {
+            alert("SOS message cannot be empty!");
+            return;
+        }
+        localStorage.setItem('sosMessage', message);
+        alert("SOS message saved successfully!");
+    }
+</script>
+
+</body>
+</html>
